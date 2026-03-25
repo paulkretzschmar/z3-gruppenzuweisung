@@ -1,0 +1,36 @@
+image: "thlmylab/swakkd:stable"
+
+variables:
+  DEPLOY: "no"
+
+stages:
+- prepare
+- build
+- deploy
+- terminate
+
+prepare:
+  stage: prepare
+
+build-streamlit-prototype:
+  stage: build
+  image: docker:stable
+  services:
+    - docker:dind
+  only:
+    variables:
+      - $DEPLOY == "yes"
+
+deploy-streamlit-prototype:
+  stage: deploy
+  image: thlmylab/swakkd:stable
+  services:
+    - docker:dind
+  only:
+    variables:
+      - $DEPLOY == "yes"
+
+terminate-streamlit-prototype:
+  stage: terminate
+  image: thlmylab/swakkd:stable
+  when: manual
