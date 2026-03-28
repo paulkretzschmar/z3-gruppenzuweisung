@@ -1,3 +1,4 @@
+import pandas as pd
 from z3 import *
 
 def find_groups(persons):
@@ -30,10 +31,11 @@ def solve_groups(persons, groups, capacity):
     # solven
     if solver.check() == sat:
         model = solver.model()
-        assignment = {}
+        assignments = []
         for p in persons:
             group_index = model[persons_map[p.name]].as_long()
-            assignment[p.name] = groups[group_index]
-        return assignment
+            assignments.append([p.name, groups[group_index]])
+        df = pd.DataFrame(assignments, columns=['Person', 'Gruppe'])
+        return df
     else:
         return None

@@ -15,10 +15,9 @@ if st.button("Zuweisung starten"):
         groups = find_groups(persons)
         # solven
         assignment = solve_groups(persons, groups, capacity)
-        if assignment:
-            st.write("Zuweisung erfolgreich:")
-            for person, group in assignment.items():
-                st.write(f"{person}: {group}")
+        if assignment is not None:
+            st.write("mögliche Zuweisung:")
+            st.table(assignment)
         else:
             st.write("Keine gültige Zuweisung gefunden")
     else:
