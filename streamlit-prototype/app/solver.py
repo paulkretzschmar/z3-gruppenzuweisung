@@ -23,3 +23,17 @@ def solve_groups(persons, groups, capacity):
             x == groups_map[p.second_choice]
         ))
     # kapazität
+    for group in groups:
+        group_index = groups_map[group]
+        count = Sum([If(persons_map[p.name] == group_index, 1, 0) for p in persons])
+        solver.add(count <= capacity)
+    # solven
+    if solver.check() == sat:
+        model = solver.model()
+        assignment = {}
+        for p in persons:
+            group_index = model[persons_map[p.name]].as_long()
+            assignment[p.name] = groups[group_index]
+        return assignment
+    else:
+        return None

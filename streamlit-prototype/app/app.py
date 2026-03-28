@@ -14,6 +14,12 @@ if st.button("Zuweisung starten"):
         # 
         groups = find_groups(persons)
         # solven
-        solve_groups(persons, groups, capacity)
+        assignment = solve_groups(persons, groups, capacity)
+        if assignment:
+            st.write("Zuweisung erfolgreich:")
+            for person, group in assignment.items():
+                st.write(f"{person}: {group}")
+        else:
+            st.write("Keine gültige Zuweisung gefunden")
     else:
         st.warning("Keine CSV-Datei hochgeladen")

@@ -1,5 +1,4 @@
 import pandas as pd
-import streamlit as st
 
 class Person:
     def __init__(self, name, first_choice, second_choice):
