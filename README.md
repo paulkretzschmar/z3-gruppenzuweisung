@@ -10,32 +10,27 @@
 Im Rahmen dieser Arbeit soll das Problem der Zuweisung von Studierenden zu
 Übungsgruppen formal modelliert werden. Die Studierenden geben dabei
 Gruppenwünsche an, während jede Gruppe nur eine begrenzte Anzahl an Plätzen
-besitzt. Das Problem wird in das SMT-LIB2-Format überführt und mithilfe des Z3-Solvers
-automatisiert gelöst. Zudem soll eine Webanwendung entwickelt werden, die
-Eingabedaten in Form von .txt-Dateien aus Moodle-Abstimmungen verarbeitet und die
-berechnete Gruppenzuweisung ausgibt.
-
-(Durch eine Modellierung als Optimierungsproblem ist es auch möglich, die
-Gruppenwünsche zu priorisieren. Allerdings habe ich noch nicht herausgefunden, ob
-und wie man Prioritäten in die Moodle-Abstimmung integrieren kann)
+besitzt. Die Abgabe der Gruppenwünsche erfolgt dabei über Moodle-Aktivitäten.
+Das Problem soll mithilfe des Z3-Solvers automatisiert gelöst werden. 
+Zudem soll eine Anwendung entwickelt werden, die aus Moodle-Aktivitäten
+exportierte Dateien verarbeitet und die berechnete Gruppenzuweisung ausgibt.
+Abschließend wird die entwickelte Implementierung anhand geeigneter Testdaten
+evaluiert.
 
 ## Zeitplan
 
-Woche 1-4: 
-- Einarbeitung
-- mathematisches Modell formulieren
-- .txt-Datei zu SMT-LIB2
+KW16 - KW18 (13.04. - 03.05.): 
+- Einarbeitung in Z3
+- Daten aus Moodle-Aktivitäten verarbeiten
+- mathematisches Modell und Constraints formulieren
 
-Woche 5: 
-- Z3-Solver ausführen
-- optional: Priorisierung einbauen
-
-Woche 6-7: 
+KW19 - KW21 (04.05. - 24.05.):
 - Webanwendung-Prototyp
+- Priorisierung der Gruppenwünsche
 
-Woche 8-11: 
+KW22 - KW27 (25.05. - 05.07.): 
 - Schreiben
 - Webanwendung finalisieren, testen und evaluieren
 
-Woche 12: 
+KW28 (bis 12.07.): 
 - Finalisierung
