@@ -1,4 +1,4 @@
-# Zuweisung von Studierenden zu Übungsgruppen mithilfe des Z3-Solvers
+# Präferenzbasierte Gruppenzuweisung mit Z3
 
 ## Inhaltsverzeichnis
 
