@@ -11,14 +11,14 @@ if st.button("Zuweisung starten"):
     if file is not None:
         # parsen
         persons = parse_csv(file)
-        # 
-        groups = find_groups(persons)
         # solven
+        groups = find_groups(persons)
         assignment = solve_groups(persons, groups, capacity)
+        # ergebnis anzeigen
         if assignment is not None:
             st.write("mögliche Zuweisung:")
             st.table(assignment)
         else:
-            st.write("Keine gültige Zuweisung gefunden")
+            st.warning("Keine gültige Zuweisung gefunden")
     else:
         st.warning("Keine CSV-Datei hochgeladen")

@@ -1,18 +1,30 @@
 import pandas as pd
 
 class Person:
-    def __init__(self, name, first_choice, second_choice):
+    def __init__(self, name, preferred, excluded):
         self.name = name
-        self.first_choice = first_choice
-        self.second_choice = second_choice
+        self.preferred = preferred
+        self.excluded = excluded
 
 def parse_csv(file):
     df = pd.read_csv(file)
-    print(df.columns)
+    # filter relevant columns
+    preferred_columns = []
+    excluded_columns = []
+    for col in df.columns:
+        if "wunsch" in col.lower():
+            preferred_columns.append(col)
+        elif "ausschluss" in col.lower():
+            excluded_columns.append(col)
+    # debug
+    print("all_columns:", df.columns)
+    print("preferred_columns:", preferred_columns)
+    print("excluded_columns:", excluded_columns)
+    # get choices for each person
     persons = []
-    for index, row in df.iterrows():
+    for _, row in df.iterrows():
         name = row["Vollständiger Name"]
-        first = row["Erstwunsch"]
-        second = row["Zweitwunsch"]
-        persons.append(Person(name, first, second))
+        preferred = [row[col] for col in preferred_columns if pd.notna(row[col])]
+        excluded = [row[col] for col in excluded_columns if pd.notna(row[col])]
+        persons.append(Person(name, preferred, excluded))
     return persons

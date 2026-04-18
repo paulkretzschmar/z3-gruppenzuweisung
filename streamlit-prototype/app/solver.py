@@ -4,10 +4,12 @@ from z3 import *
 def find_groups(persons):
     groups = []
     for p in persons:
-        if p.first_choice not in groups:
-            groups.append(p.first_choice)
-        if p.second_choice not in groups:
-            groups.append(p.second_choice)
+        for choice in p.preferred:
+            if choice not in groups:
+                groups.append(choice)
+        for exclusion in p.excluded:
+            if exclusion not in groups:
+                groups.append(exclusion)
     return groups
 
 def solve_groups(persons, groups, capacity):
@@ -19,10 +21,7 @@ def solve_groups(persons, groups, capacity):
     for p in persons:
         x = Int(p.name)
         persons_map[p.name] = x
-        solver.add(Or(
-            x == groups_map[p.first_choice],
-            x == groups_map[p.second_choice]
-        ))
+        solver.add(Or([x == groups_map[g] for g in p.preferred]))
     # kapazität
     for group in groups:
         group_index = groups_map[group]
