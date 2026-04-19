@@ -5,17 +5,17 @@ from globals import OUTPUT_COLUMNS
 def find_groups(persons):
     groups = []
     for p in persons:
-        for choice in p.preferred:
-            if choice not in groups:
-                groups.append(choice)
-        for exclusion in p.excluded:
-            if exclusion not in groups:
-                groups.append(exclusion)
+        for group in p.preferred_with_scores.keys():
+            if group not in groups:
+                groups.append(group)
+        for group in p.excluded:
+            if group not in groups:
+                groups.append(group)
     return groups
 
 def solve_groups(persons, groups, capacity):
-    # solver initialisieren
-    solver = Solver()
+    # optimizer initialisieren
+    solver = Optimize()
     # mappings
     groups_map = {group: i for i, group in enumerate(groups)}
     persons_map = {}
@@ -29,13 +29,25 @@ def solve_groups(persons, groups, capacity):
         group_index = groups_map[group]
         count = Sum([If(persons_map[p.name] == group_index, 1, 0) for p in persons])
         solver.add(count <= capacity)
+    # punktzahl
+    total_score = Sum([
+        If(persons_map[p.name] == groups_map[group], score, 0)
+        for p in persons
+        for group, score in p.preferred_with_scores.items()
+    ])
+    solver.maximize(total_score)
     # solven
     if solver.check() == sat:
         model = solver.model()
         assignments = []
         for p in persons:
             group_index = model[persons_map[p.name]].as_long()
-            assignments.append([p.name, groups[group_index]])
+            assigned_group = groups[group_index]
+            assignments.append([
+                p.name,
+                assigned_group,
+                p.preferred_with_scores.get(assigned_group, 0)
+            ])
         df = pd.DataFrame(assignments, columns=OUTPUT_COLUMNS)
         return df
     else:

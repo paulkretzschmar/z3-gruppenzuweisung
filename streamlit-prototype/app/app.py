@@ -16,7 +16,8 @@ if st.button("Zuweisung starten"):
         assignment = solve_groups(persons, groups, capacity)
         # ergebnis anzeigen
         if assignment is not None:
-            st.write("mögliche Zuweisung:")
+            st.divider()
+            st.subheader("Optimale Zuweisung:")
             st.table(assignment)
         else:
             st.warning("Keine gültige Zuweisung gefunden")

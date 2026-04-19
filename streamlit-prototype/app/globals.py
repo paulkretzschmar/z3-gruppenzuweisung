@@ -1,6 +1,8 @@
-# input-column names and tags
-NAME_COLUMN_IN = "Vollständiger Name"
+# input-spaltennamen und keywords
+NAME_COLUMN = "Vollständiger Name"
 PREFERRED_TAG = "wunsch"
 EXCLUDED_TAG = "ausschluss"
-# output column names
-OUTPUT_COLUMNS = ["Name", "zugeteilte Gruppe"]
+# output-spaltennamen
+OUTPUT_COLUMNS = ["Name", "zugeteilte Gruppe", "Score"]
+# scoring system
+SCORE_OFFSET = 1
