@@ -1,6 +1,7 @@
 import streamlit as st
 from parser import *
 from solver import *
+from styling import *
 
 st.title("Gruppenzuweisung")
 # inputs
@@ -18,7 +19,7 @@ if st.button("Zuweisung starten"):
         if assignment is not None:
             st.divider()
             st.subheader("Optimale Zuweisung:")
-            st.table(assignment)
+            st.dataframe(style_score(assignment))
         else:
             st.warning("Keine gültige Zuweisung gefunden")
     else:
