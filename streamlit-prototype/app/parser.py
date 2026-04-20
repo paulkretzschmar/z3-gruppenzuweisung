@@ -1,5 +1,5 @@
 import pandas as pd
-from globals import NAME_COLUMN, PREFERRED_TAG, EXCLUDED_TAG, SCORE_OFFSET
+from globals import *
 
 class Person:
     def __init__(self, name, preferred_with_scores, excluded):
@@ -13,9 +13,9 @@ def parse_csv(file):
     preferred_columns = []
     excluded_columns = []
     for col in df.columns:
-        if PREFERRED_TAG in col.lower():
+        if any(k in col.lower() for k in PREFERRED_KEYWORDS):
             preferred_columns.append(col)
-        elif EXCLUDED_TAG in col.lower():
+        elif any(k in col.lower() for k in EXCLUDED_KEYWORDS):
             excluded_columns.append(col)
     # get choices for each person
     persons = []
