@@ -1,11 +1,10 @@
 FROM python:3.11
 
-WORKDIR /streamlit_prototype
+WORKDIR /app
+ENV PYTHONPATH=/app
 
-COPY requirements.txt .
+COPY . /app/streamlit_prototype
 
-RUN pip install -r requirements.txt
+RUN pip install -r /app/streamlit_prototype/requirements.txt
 
-COPY . .
-
-CMD ["streamlit", "run", "app/app.py"]
+CMD ["streamlit", "run", "streamlit_prototype/app/app.py"]

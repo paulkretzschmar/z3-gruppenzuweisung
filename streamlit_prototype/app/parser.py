@@ -1,5 +1,5 @@
 import pandas as pd
-from .globals import *
+from streamlit_prototype.app.globals import *
 
 class Person:
     def __init__(self, name, preferred_with_scores, excluded):
