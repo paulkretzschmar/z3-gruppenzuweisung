@@ -1,6 +1,6 @@
 import pandas as pd
 from z3 import *
-from globals import OUTPUT_COLUMNS
+from .globals import OUTPUT_COLUMNS
 
 def find_groups(persons):
     groups = []

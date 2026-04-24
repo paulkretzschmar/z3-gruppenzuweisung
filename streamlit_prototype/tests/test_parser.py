@@ -1,5 +1,5 @@
 from io import StringIO
-from app.parser import parse_csv
+from streamlit_prototype.app.parser import parse_csv
 
 def test_parse_csv():
     csv = StringIO(

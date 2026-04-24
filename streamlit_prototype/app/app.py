@@ -1,7 +1,7 @@
 import streamlit as st
-from parser import *
-from solver import *
-from styling import *
+from .parser import *
+from .solver import *
+from .styling import *
 
 st.title("Gruppenzuweisung")
 # inputs
