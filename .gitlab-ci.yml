@@ -5,6 +5,7 @@ variables:
 
 stages:
 - prepare
+- test
 - build
 - deploy
 - terminate
@@ -12,7 +13,16 @@ stages:
 prepare:
   stage: prepare
 
-build-streamlit-prototype:
+test:
+  stage: test
+  image: python:3.11
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install -r streamlit_prototype/requirements.txt
+  script:
+    - python -m pytest streamlit_prototype/tests
+
+build:
   stage: build
   image: docker:stable
   services:
@@ -21,7 +31,7 @@ build-streamlit-prototype:
     variables:
       - $DEPLOY == "yes"
 
-deploy-streamlit-prototype:
+deploy:
   stage: deploy
   image: thlmylab/swakkd:stable
   services:
@@ -30,7 +40,7 @@ deploy-streamlit-prototype:
     variables:
       - $DEPLOY == "yes"
 
-terminate-streamlit-prototype:
+terminate:
   stage: terminate
   image: thlmylab/swakkd:stable
   when: manual
