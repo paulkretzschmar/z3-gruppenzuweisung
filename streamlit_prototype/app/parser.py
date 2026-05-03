@@ -22,7 +22,7 @@ def parse_csv(file):
     for _, row in df.iterrows():
         name = row[NAME_COLUMN].strip()
         preferred_with_scores = {}
-        max_score = len(preferred_columns) + SCORE_OFFSET
+        max_score = len(preferred_columns) * 2
         for index, col in enumerate(preferred_columns):
             if pd.notna(row[col]):
                 group = row[col].strip()
