@@ -14,12 +14,12 @@ def find_groups(persons):
     return groups
 
 def solve_groups(persons, capacity):
-    # optimizer initialisieren
+    # initialisieren
     solver = Optimize()
     groups = find_groups(persons)
-    # mappings
     groups_map = {group: i for i, group in enumerate(groups)}
     persons_map = {}
+    # exclusions
     for p in persons:
         x = Int(p.name)
         persons_map[p.name] = x
@@ -30,7 +30,7 @@ def solve_groups(persons, capacity):
         group_index = groups_map[group]
         count = Sum([If(persons_map[p.name] == group_index, 1, 0) for p in persons])
         solver.add(count <= capacity)
-    # punktzahl
+    # score-optimierung
     total_score = Sum([
         If(persons_map[p.name] == groups_map[group], score, 0)
         for p in persons

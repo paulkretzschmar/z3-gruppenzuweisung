@@ -1,6 +1,7 @@
 import streamlit as st
 from streamlit_prototype.app.parser import *
 from streamlit_prototype.app.solver import *
+from streamlit_prototype.app.analyzer import *
 from streamlit_prototype.app.styling import *
 
 st.title("Gruppenzuweisung")
@@ -10,9 +11,7 @@ capacity = st.number_input("Kapazität pro Gruppe", min_value=1, value=4)
 # zuweisungs-logik
 if st.button("Zuweisung starten"):
     if file is not None:
-        # parsen
         persons = parse_csv(file)
-        # solven
         assignment = solve_groups(persons, capacity)
         # ergebnis anzeigen
         if assignment is not None:
@@ -20,6 +19,7 @@ if st.button("Zuweisung starten"):
             st.subheader("Optimale Zuweisung:")
             st.dataframe(style_score(assignment))
         else:
-            st.warning("Keine gültige Zuweisung gefunden")
+            message = analyze(persons, capacity)
+            st.warning(message)
     else:
         st.warning("Keine CSV-Datei hochgeladen")

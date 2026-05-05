@@ -26,10 +26,12 @@ evaluiert.
 #### KW16 - KW18 (13.04. - 03.05.): 
 - Einarbeitung in Z3
 - Daten aus Moodle-Aktivitäten verarbeiten
-- Priorisierung der Gruppenwünsche
+- Priorisierung und Gewichtung der Gruppenwünsche
+- Webanwendung-Prototyp
 
 #### KW19 - KW21 (04.05. - 24.05.):
-- Webanwendung-Prototyp
+- How-to-use-Anleitung
+- Analyzer bei Unerfüllbarkeit
 - mathematisches Modell und Constraints formulieren
 
 #### KW22 - KW27 (25.05. - 05.07.): 

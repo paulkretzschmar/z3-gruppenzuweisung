@@ -9,7 +9,7 @@ class Person:
 
 def parse_csv(file):
     df = pd.read_csv(file)
-    # filter relevant columns
+    # relevante spalten finden
     preferred_columns = []
     excluded_columns = []
     for col in df.columns:
@@ -17,7 +17,7 @@ def parse_csv(file):
             preferred_columns.append(col)
         elif any(k in col.lower() for k in EXCLUDED_KEYWORDS):
             excluded_columns.append(col)
-    # get choices for each person
+    # personen erstellen
     persons = []
     for _, row in df.iterrows():
         name = row[NAME_COL].strip()
