@@ -1,5 +1,7 @@
+from streamlit_prototype.app.globals import *
+
 def style_score(assignment):
-    max_score = assignment["Score"].max()
+    max_score = assignment[SCORE_COL].max()
 
     def color_score(value):
         if value >= max_score:
@@ -9,4 +11,4 @@ def style_score(assignment):
         else:
             return "background-color: #ffd86b; color: #5c4200;"
 
-    return assignment.style.map(color_score, subset=["Score"])
+    return assignment.style.map(color_score, subset=[SCORE_COL])
