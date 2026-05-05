@@ -20,7 +20,7 @@ def parse_csv(file):
     # get choices for each person
     persons = []
     for _, row in df.iterrows():
-        name = row[NAME_COLUMN].strip()
+        name = row[NAME_COL].strip()
         preferred_with_scores = {}
         max_score = len(preferred_columns) * 2
         for index, col in enumerate(preferred_columns):

@@ -1,6 +1,6 @@
 import pandas as pd
 from z3 import *
-from streamlit_prototype.app.globals import OUTPUT_COLUMNS
+from streamlit_prototype.app.globals import *
 
 def find_groups(persons):
     groups = []
@@ -13,9 +13,10 @@ def find_groups(persons):
                 groups.append(group)
     return groups
 
-def solve_groups(persons, groups, capacity):
+def solve_groups(persons, capacity):
     # optimizer initialisieren
     solver = Optimize()
+    groups = find_groups(persons)
     # mappings
     groups_map = {group: i for i, group in enumerate(groups)}
     persons_map = {}
@@ -48,7 +49,7 @@ def solve_groups(persons, groups, capacity):
                 assigned_group,
                 p.preferred_with_scores.get(assigned_group, 0)
             ])
-        df = pd.DataFrame(assignments, columns=OUTPUT_COLUMNS)
+        df = pd.DataFrame(assignments, columns=[NAME_COL, GROUP_COL, SCORE_COL])
         return df
     else:
         return None

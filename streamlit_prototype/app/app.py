@@ -13,8 +13,7 @@ if st.button("Zuweisung starten"):
         # parsen
         persons = parse_csv(file)
         # solven
-        groups = find_groups(persons)
-        assignment = solve_groups(persons, groups, capacity)
+        assignment = solve_groups(persons, capacity)
         # ergebnis anzeigen
         if assignment is not None:
             st.divider()
