@@ -8,7 +8,7 @@ st.title("Group-Assignment")
 st.divider()
 # inputs
 file = st.file_uploader("upload CSV-file", type=["csv"], accept_multiple_files=False)
-capacity = st.number_input("capacity per group", min_value=1, value=4)
+capacity = st.number_input("capacity per group", min_value=1, value=12)
 col1, col2 = st.columns(2)
 with col1:
     # zuweisungs-button
@@ -18,9 +18,10 @@ with col2:
     if st.button("how to use the group-assigner", use_container_width=True):
         st.switch_page("pages/how_to_use.py")
 st.divider()
-# zuweisungs-logik
+# outputs
 if assign_clicked:
     if file is not None:
+        # zuweisungs-logik
         persons = parse_csv(file)
         assignment = solve_assignment(persons, capacity)
         # ergebnis anzeigen
