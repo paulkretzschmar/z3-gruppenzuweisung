@@ -1,3 +1,4 @@
+from streamlit_prototype.app.solver import find_groups
 from streamlit_prototype.app.globals import *
 
 def analyze_scores(assignment):
@@ -13,4 +14,7 @@ def analyze_unsat(persons, capacity):
     # default message
     message = "no valid assignment found"
     # ursache für unerfüllbarkeit finden
+    groups = find_groups(persons)
+    if (len(groups) * capacity) < len(persons):
+        pass
     return message

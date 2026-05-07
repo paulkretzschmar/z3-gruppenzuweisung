@@ -13,7 +13,7 @@ def find_groups(persons):
                 groups.append(group)
     return groups
 
-def solve_groups(persons, capacity):
+def solve_assignment(persons, capacity):
     # initialisieren
     solver = Optimize()
     groups = find_groups(persons)
