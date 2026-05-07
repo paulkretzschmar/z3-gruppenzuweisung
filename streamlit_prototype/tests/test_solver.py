@@ -1,5 +1,6 @@
 from streamlit_prototype.app.solver import *
 from streamlit_prototype.app.parser import Person
+from streamlit_prototype.app.globals import *
 
 # find_groups tests
 def test_find_groups_standard():

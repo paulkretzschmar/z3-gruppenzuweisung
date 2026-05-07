@@ -6,11 +6,11 @@ def analyze_scores(assignment):
     # scores überprüfen
     max_score = assignment[SCORE_COL].max()
     if (assignment[SCORE_COL] == 0).any() and max_score != 0:
-        message = "Nicht alle Personen konnten einer gewünschten Gruppe zugeteilt werden"
+        message = "not all participants could be assigned to a preferred group"
     return message
 
 def analyze_unsat(persons, capacity):
     # default message
-    message = "Keine gültige Zuweisung gefunden"
+    message = "no valid assignment found"
     # ursache für unerfüllbarkeit finden
     return message
