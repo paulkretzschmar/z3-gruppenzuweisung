@@ -17,6 +17,10 @@ def solve_assignment(persons, capacity):
     # initialisieren
     solver = Optimize()
     groups = find_groups(persons)
+    # guard conditions
+    if not groups:
+        return None
+    # mappings
     groups_map = {group: i for i, group in enumerate(groups)}
     persons_map = {}
     # exclusions

@@ -62,3 +62,8 @@ def test_solve_assignment_prefers_higher_score():
     assert df is not None
     assert df.iloc[0][GROUP_COL] == "Gruppe A"
     assert df.iloc[0][SCORE_COL] == 4
+
+def test_solve_assignment_empty_persons():
+    persons = []
+    df = solve_assignment(persons, capacity=1)
+    assert df is None

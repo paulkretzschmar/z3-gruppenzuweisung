@@ -16,24 +16,20 @@ def analyze_unsat(persons, capacity):
     # daten sammeln
     groups = find_groups(persons)
     groups_length = len(groups)
-    persons_length = len(persons)
     max_capacity = groups_length * capacity
-    free_places = max_capacity - persons_length
-    max_exclusions_per_person = 0
     exclusions_per_group = {}
     for p in persons:
-        max_exclusions_per_person = max(max_exclusions_per_person, len(p.excluded))
         for group in p.excluded:
             exclusions_per_group[group] = exclusions_per_group.get(group, 0) + 1
     groups_with_too_many_exclusions = [
         group for group, excluded_count in exclusions_per_group.items()
-        if true #TODO
+        if (max_capacity - capacity) < excluded_count
     ]
     # ursache für unerfüllbarkeit finden
-    if free_places < 0:
-        pass
-    elif groups_length <= max_exclusions_per_person:
-        pass
+    if groups_length <= 0:
+        message = "no groups"
+    elif max_capacity < len(persons):
+        message = "not enough capacity"
     elif groups_with_too_many_exclusions:
-        pass
+        message = "one group is excluded too often"
     return message
