@@ -7,12 +7,12 @@ def analyze_scores(assignment):
     # scores überprüfen
     max_score = assignment[SCORE_COL].max()
     if (assignment[SCORE_COL] == 0).any() and max_score != 0:
-        message = "not all participants could be assigned to a preferred group"
+        message = "Nicht alle Teilnehmenden konnten einer bevorzugten Gruppe zugewiesen werden"
     return message
 
 def analyze_unsat(persons, capacity):
     # default message
-    message = "no valid assignment found"
+    message = "Keine gültige Zuteilung gefunden"
     # daten sammeln
     groups = find_groups(persons)
     groups_length = len(groups)
@@ -27,9 +27,15 @@ def analyze_unsat(persons, capacity):
     ]
     # ursache für unerfüllbarkeit finden
     if groups_length <= 0:
-        message = "no groups"
+        message = "Es wurden keine Gruppen gefunden"
     elif max_capacity < len(persons):
-        message = "not enough capacity"
+        message = "Die Kapazität reicht nicht für alle Teilnehmenden aus"
     elif groups_with_too_many_exclusions:
-        message = "one group is excluded too often"
+        group_list = "\n".join(
+            f"- {group}" for group in groups_with_too_many_exclusions
+        )
+        message = (
+            "Folgende Gruppen wurden zu häufig ausgeschlossen:\n"
+            f"{group_list}"
+        )
     return message
