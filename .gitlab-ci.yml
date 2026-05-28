@@ -1,46 +1,26 @@
 image: "thlmylab/swakkd:stable"
 
-variables:
-  DEPLOY: "no"
-
 stages:
-- prepare
 - test
-- build
-- deploy
-- terminate
 
-prepare:
-  stage: prepare
-
-test:
+.pytest_template:
   stage: test
   image: python:3.11
   before_script:
     - python -m pip install --upgrade pip
     - pip install -r streamlit_prototype/requirements.txt
+
+test_analyzer:
+  extends: .pytest_template
   script:
-    - python -m pytest streamlit_prototype/tests
+    - python -m pytest streamlit_prototype/tests/test_analyzer.py
 
-build:
-  stage: build
-  image: docker:stable
-  services:
-    - docker:dind
-  only:
-    variables:
-      - $DEPLOY == "yes"
+test_parser:
+  extends: .pytest_template
+  script:
+    - python -m pytest streamlit_prototype/tests/test_parser.py
 
-deploy:
-  stage: deploy
-  image: thlmylab/swakkd:stable
-  services:
-    - docker:dind
-  only:
-    variables:
-      - $DEPLOY == "yes"
-
-terminate:
-  stage: terminate
-  image: thlmylab/swakkd:stable
-  when: manual
+test_solver:
+  extends: .pytest_template
+  script:
+    - python -m pytest streamlit_prototype/tests/test_solver.py
