@@ -1,5 +1,5 @@
 from streamlit_prototype.app.solver import find_groups
-from streamlit_prototype.app.globals import *
+from streamlit_prototype.app.globals import GROUP_COL, SCORE_COL
 
 def analyze_scores(assignment):
     # default

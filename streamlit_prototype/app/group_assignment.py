@@ -1,5 +1,7 @@
 import streamlit as st
-from streamlit_prototype.app.exporter import to_excel_bytes
+import pandas as pd
+from io import BytesIO
+from hashlib import sha256
 from streamlit_prototype.app.parser import parse_csv
 from streamlit_prototype.app.solver import solve_assignment
 from streamlit_prototype.app.presenter import style_score, present_metrics
@@ -8,6 +10,12 @@ from streamlit_prototype.app.analyzer import (
     analyze_unsat,
     calc_metrics,
 )
+
+def input_signature(file, capacity):
+    if file is None:
+        return None
+    file_hash = sha256(file.getvalue()).hexdigest()
+    return file.name, file_hash, capacity
 
 def show_assignment(assignment):
     message = analyze_scores(assignment)
@@ -42,11 +50,22 @@ def show_assignment(assignment):
         use_container_width=True,
     )
 
+def to_excel_bytes(dataframe):
+    output = BytesIO()
+    with pd.ExcelWriter(output, engine="openpyxl") as writer:
+        dataframe.to_excel(writer, index=False, sheet_name="Zuteilung")
+    return output.getvalue()
+
 st.title("Gruppenzuteilung")
 st.divider()
 # inputs
 file = st.file_uploader("CSV-Datei hochladen", type=["csv"], accept_multiple_files=False)
 capacity = st.number_input("Kapazität pro Gruppe", min_value=1, value=12)
+# input auf veränderung prüfen
+current_input_signature = input_signature(file, capacity)
+if current_input_signature != st.session_state.get("input_signature"):
+    st.session_state["input_signature"] = current_input_signature
+    st.session_state.pop("assignment", None)
 col1, col2 = st.columns(2)
 with col1:
     # zuweisungs-button
