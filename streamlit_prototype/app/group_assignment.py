@@ -9,6 +9,39 @@ from streamlit_prototype.app.analyzer import (
     calc_metrics,
 )
 
+def show_assignment(assignment):
+    message = analyze_scores(assignment)
+    metrics = calc_metrics(assignment)
+    # zuteilung
+    st.subheader("Optimale Zuteilung")
+    if message is not None:
+        st.warning(message)
+    st.dataframe(style_score(assignment))
+    # metriken
+    st.dataframe(present_metrics(metrics), hide_index=True)
+    st.divider()
+    # download
+    csv_data = assignment.to_csv(index=False).encode("utf-8-sig")
+    excel_data = to_excel_bytes(assignment)
+    download_col1, download_col2 = st.columns(2)
+    download_col1.download_button(
+        "CSV herunterladen",
+        data=csv_data,
+        file_name="gruppenzuteilung.csv",
+        mime="text/csv",
+        use_container_width=True,
+    )
+    download_col2.download_button(
+        "Excel herunterladen",
+        data=excel_data,
+        file_name="gruppenzuteilung.xlsx",
+        mime=(
+            "application/vnd.openxmlformats-officedocument."
+            "spreadsheetml.sheet"
+        ),
+        use_container_width=True,
+    )
+
 st.title("Gruppenzuteilung")
 st.divider()
 # inputs
@@ -30,42 +63,17 @@ if assign_clicked:
             # zuweisungs-logik
             persons = parse_csv(file)
             assignment = solve_assignment(persons, capacity)
-            # ergebnis anzeigen
             if assignment is not None:
-                message = analyze_scores(assignment)
-                metrics = calc_metrics(assignment)
-                st.subheader("Optimale Zuteilung")
-                if message is not None:
-                    st.warning(message)
-                st.dataframe(style_score(assignment))
-                # metriken
-                st.dataframe(present_metrics(metrics), hide_index=True)
-                st.divider()
-                # download
-                csv_data = assignment.to_csv(index=False).encode("utf-8-sig")
-                excel_data = to_excel_bytes(assignment)
-                download_col1, download_col2 = st.columns(2)
-                download_col1.download_button(
-                    "CSV herunterladen",
-                    data=csv_data,
-                    file_name="gruppenzuteilung.csv",
-                    mime="text/csv",
-                    use_container_width=True,
-                )
-                download_col2.download_button(
-                    "Excel herunterladen",
-                    data=excel_data,
-                    file_name="gruppenzuteilung.xlsx",
-                    mime=(
-                        "application/vnd.openxmlformats-officedocument."
-                        "spreadsheetml.sheet"
-                    ),
-                    use_container_width=True,
-                )
+                st.session_state["assignment"] = assignment
             else:
+                st.session_state.pop("assignment", None)
                 message = analyze_unsat(persons, capacity)
                 st.warning(message)
         except ValueError as error:
+            st.session_state.pop("assignment", None)
             st.error(str(error))
     else:
+        st.session_state.pop("assignment", None)
         st.warning("keine CSV-Datei hochgeladen")
+if "assignment" in st.session_state:
+    show_assignment(st.session_state["assignment"])
