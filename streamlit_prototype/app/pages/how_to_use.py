@@ -1,6 +1,9 @@
 import streamlit as st
 from pathlib import Path
-from streamlit_prototype.app.globals import *
+from streamlit_prototype.app.globals import (
+    PREFERRED_KEYWORDS,
+    EXCLUDED_KEYWORDS,
+)
 
 IMAGE_DIR = Path(__file__).resolve().parent.parent / "assets"
 

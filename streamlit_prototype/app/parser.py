@@ -1,5 +1,9 @@
 import pandas as pd
-from streamlit_prototype.app.globals import *
+from streamlit_prototype.app.globals import (
+    NAME_COL,
+    PREFERRED_KEYWORDS,
+    EXCLUDED_KEYWORDS,
+)
 
 class Person:
     def __init__(self, name, preferred_with_scores, excluded):

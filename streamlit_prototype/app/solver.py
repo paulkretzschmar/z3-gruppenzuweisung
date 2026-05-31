@@ -1,6 +1,10 @@
 import pandas as pd
 from z3 import *
-from streamlit_prototype.app.globals import *
+from streamlit_prototype.app.globals import (
+    NAME_COL,
+    GROUP_COL,
+    SCORE_COL,
+)
 
 def find_groups(persons):
     groups = []

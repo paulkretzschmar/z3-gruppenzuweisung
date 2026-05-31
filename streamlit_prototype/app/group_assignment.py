@@ -2,7 +2,7 @@ import streamlit as st
 from streamlit_prototype.app.parser import parse_csv
 from streamlit_prototype.app.solver import solve_assignment
 from streamlit_prototype.app.styling import style_score
-from streamlit_prototype.app.analyzer import *
+from streamlit_prototype.app.analyzer import analyze_scores, analyze_unsat
 
 st.title("Gruppenzuteilung")
 st.divider()
