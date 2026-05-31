@@ -1,5 +1,5 @@
 import pandas as pd
-from z3 import *
+from z3 import If, Int, Optimize, Or, Sum, sat
 from streamlit_prototype.app.globals import (
     NAME_COL,
     GROUP_COL,
@@ -26,31 +26,44 @@ def solve_assignment(persons, capacity):
         return None
     # mappings
     groups_map = {group: i for i, group in enumerate(groups)}
-    persons_map = {}
+    person_vars = []
     # exclusions
-    for p in persons:
-        x = Int(p.name)
-        persons_map[p.name] = x
+    for person_index, p in enumerate(persons):
+        x = Int(f"person_{person_index}")
+        person_vars.append(x)
         allowed_groups = [g for g in groups if g not in p.excluded]
         solver.add(Or([x == groups_map[g] for g in allowed_groups]))
     # kapazität
     for group in groups:
         group_index = groups_map[group]
-        count = Sum([If(persons_map[p.name] == group_index, 1, 0) for p in persons])
+        count = Sum([
+            If(person_vars[index] == group_index, 1, 0)
+            for index, _ in enumerate(persons)
+        ])
         solver.add(count <= capacity)
+    # score pro person berechnen
+    score_per_person = [
+        Sum([
+            If(person_vars[index] == groups_map[group], score, 0)
+            for group, score in p.preferred_with_scores.items()
+        ])
+        for index, p in enumerate(persons)
+    ]
     # score-optimierung
-    total_score = Sum([
-        If(persons_map[p.name] == groups_map[group], score, 0)
-        for p in persons
-        for group, score in p.preferred_with_scores.items()
-    ])
+    zero_scores = Sum([If(score == 0, 1, 0) for score in score_per_person])
+    min_score = Int("min_score")
+    for score in score_per_person:
+        solver.add(min_score <= score)
+    total_score = Sum(score_per_person)
+    solver.minimize(zero_scores)
+    solver.maximize(min_score)
     solver.maximize(total_score)
     # solven
     if solver.check() == sat:
         model = solver.model()
         assignments = []
-        for p in persons:
-            group_index = model[persons_map[p.name]].as_long()
+        for index, p in enumerate(persons):
+            group_index = model[person_vars[index]].as_long()
             assigned_group = groups[group_index]
             assignments.append([
                 p.name,

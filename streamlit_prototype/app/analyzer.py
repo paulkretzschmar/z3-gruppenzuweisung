@@ -6,9 +6,22 @@ def analyze_scores(assignment):
     message = None
     # scores überprüfen
     max_score = assignment[SCORE_COL].max()
-    if (assignment[SCORE_COL] == 0).any() and max_score != 0:
-        message = "Nicht alle Teilnehmenden konnten einer bevorzugten Gruppe zugewiesen werden"
+    zero_scores = (assignment[SCORE_COL] == 0).sum()
+    if zero_scores > 0 and max_score != 0:
+        message = (
+            f"{zero_scores} Teilnehmende konnten keiner "
+            "bevorzugten Gruppe zugewiesen werden"
+        )
     return message
+
+def calc_metrics(assignment):
+    zero_scores = (assignment[SCORE_COL] == 0).sum()
+    return {
+        "participants": len(assignment),
+        "groups": len(assignment[GROUP_COL].value_counts()),
+        "zero_scores": zero_scores,
+        "average_score": assignment[SCORE_COL].mean(),
+    }
 
 def analyze_unsat(persons, capacity):
     # default message
@@ -29,7 +42,12 @@ def analyze_unsat(persons, capacity):
     if groups_length <= 0:
         message = "Es wurden keine Gruppen gefunden"
     elif max_capacity < len(persons):
-        message = "Die Kapazität reicht nicht für alle Teilnehmenden aus"
+        message = (
+            "Die Kapazität reicht nicht für alle Teilnehmenden aus:\n\n"
+            f"- {len(persons)} Teilnehmende\n"
+            f"- {groups_length} Gruppen\n"
+            f"- insgesamt {max_capacity} Plätze"
+        )
     elif groups_with_too_many_exclusions:
         group_list = "\n".join(
             f"- {group}" for group in groups_with_too_many_exclusions
