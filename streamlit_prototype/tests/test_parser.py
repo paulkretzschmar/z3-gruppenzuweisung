@@ -1,6 +1,7 @@
 from io import StringIO
 from streamlit_prototype.app.parser import parse_csv
 
+
 # parse_csv tests
 def test_parse_csv_standard():
     csv = StringIO(
@@ -17,6 +18,7 @@ def test_parse_csv_standard():
     assert persons[1].preferred_with_scores == {"Gruppe B": 4, "Gruppe C": 3}
     assert persons[1].excluded == ["Gruppe D", "Gruppe E"]
 
+
 def test_parse_csv_missing_values():
     csv = StringIO(
         """Vollständiger Name,Erstwunsch,Zweitwunsch,Ausschluss 1
@@ -28,6 +30,7 @@ def test_parse_csv_missing_values():
     assert persons[0].preferred_with_scores == {"Gruppe A": 4}
     assert persons[0].excluded == ["Gruppe C"]
 
+
 def test_parse_csv_no_exclusions():
     csv = StringIO(
         """Vollständiger Name,Erstwunsch,Zweitwunsch
@@ -37,6 +40,7 @@ def test_parse_csv_no_exclusions():
     assert persons[0].preferred_with_scores == {"Gruppe A": 4, "Gruppe B": 3}
     assert persons[0].excluded == []
 
+
 def test_parse_csv_strips_whitespace():
     csv = StringIO(
         """Vollständiger Name,Ausschluss 1,Ausschluss 2
@@ -45,6 +49,7 @@ def test_parse_csv_strips_whitespace():
     persons = parse_csv(csv)
     assert persons[0].name == "Alice"
     assert persons[0].excluded == ["Gruppe A", "Gruppe B"]
+
 
 def test_parse_csv_no_preferences():
     csv = StringIO(

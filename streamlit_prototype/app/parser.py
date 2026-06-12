@@ -6,17 +6,20 @@ from streamlit_prototype.app.globals import (
     EXCLUDED_KEYWORDS,
 )
 
+
 @dataclass(frozen=True)
 class Person:
     name: str
     preferred_with_scores: dict
     excluded: list
 
+
 def normalize_value(value):
     if pd.isna(value):
         return None
     text = " ".join(str(value).strip().split())
     return text or None
+
 
 def parse_csv(file):
     df = pd.read_csv(file, dtype=str)

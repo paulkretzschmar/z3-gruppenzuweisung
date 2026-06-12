@@ -1,6 +1,7 @@
 from streamlit_prototype.app.solver import find_groups
 from streamlit_prototype.app.globals import GROUP_COL, SCORE_COL
 
+
 def analyze_scores(assignment):
     # default
     message = None
@@ -14,6 +15,7 @@ def analyze_scores(assignment):
         )
     return message
 
+
 def calc_metrics(assignment):
     zero_scores = (assignment[SCORE_COL] == 0).sum()
     return {
@@ -22,6 +24,7 @@ def calc_metrics(assignment):
         "zero_scores": zero_scores,
         "average_score": assignment[SCORE_COL].mean(),
     }
+
 
 def analyze_unsat(persons, capacity):
     # default message
@@ -35,7 +38,8 @@ def analyze_unsat(persons, capacity):
         for group in p.excluded:
             exclusions_per_group[group] = exclusions_per_group.get(group, 0) + 1
     groups_with_too_many_exclusions = [
-        group for group, excluded_count in exclusions_per_group.items()
+        group
+        for group, excluded_count in exclusions_per_group.items()
         if (max_capacity - capacity) < excluded_count
     ]
     # ursache für unerfüllbarkeit finden
@@ -52,8 +56,5 @@ def analyze_unsat(persons, capacity):
         group_list = "\n".join(
             f"- {group}" for group in groups_with_too_many_exclusions
         )
-        message = (
-            "Folgende Gruppen wurden zu häufig ausgeschlossen:\n"
-            f"{group_list}"
-        )
+        message = f"Folgende Gruppen wurden zu häufig ausgeschlossen:\n{group_list}"
     return message

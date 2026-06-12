@@ -11,11 +11,13 @@ from streamlit_prototype.app.analyzer import (
     calc_metrics,
 )
 
+
 def input_signature(file, capacity):
     if file is None:
         return None
     file_hash = sha256(file.getvalue()).hexdigest()
     return file.name, file_hash, capacity
+
 
 def show_assignment(assignment):
     message = analyze_scores(assignment)
@@ -43,12 +45,10 @@ def show_assignment(assignment):
         "Excel herunterladen",
         data=excel_data,
         file_name="gruppenzuteilung.xlsx",
-        mime=(
-            "application/vnd.openxmlformats-officedocument."
-            "spreadsheetml.sheet"
-        ),
+        mime=("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
         use_container_width=True,
     )
+
 
 def to_excel_bytes(dataframe):
     output = BytesIO()
@@ -56,10 +56,13 @@ def to_excel_bytes(dataframe):
         dataframe.to_excel(writer, index=False, sheet_name="Zuteilung")
     return output.getvalue()
 
+
 st.title("Gruppenzuteilung")
 st.divider()
 # inputs
-file = st.file_uploader("CSV-Datei hochladen", type=["csv"], accept_multiple_files=False)
+file = st.file_uploader(
+    "CSV-Datei hochladen", type=["csv"], accept_multiple_files=False
+)
 capacity = st.number_input("Kapazität pro Gruppe", min_value=1, value=12)
 # input auf veränderung prüfen
 current_input_signature = input_signature(file, capacity)

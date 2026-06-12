@@ -7,12 +7,14 @@ from streamlit_prototype.app.globals import (
 
 IMAGE_DIR = Path(__file__).resolve().parent.parent / "assets"
 
+
 def show_image(filename, caption):
     image_path = IMAGE_DIR / filename
     if image_path.exists():
         st.image(str(image_path), caption=caption)
     else:
         st.info(f"Bild fehlt noch: {filename}")
+
 
 st.title("How-to-Use")
 st.divider()

@@ -6,6 +6,7 @@ from streamlit_prototype.app.globals import (
     SCORE_COL,
 )
 
+
 def find_groups(persons):
     groups = []
     for p in persons:
@@ -16,6 +17,7 @@ def find_groups(persons):
             if group not in groups:
                 groups.append(group)
     return groups
+
 
 def solve_assignment(persons, capacity):
     # initialisieren
@@ -36,17 +38,21 @@ def solve_assignment(persons, capacity):
     # kapazität
     for group in groups:
         group_index = groups_map[group]
-        count = Sum([
-            If(person_vars[index] == group_index, 1, 0)
-            for index, _ in enumerate(persons)
-        ])
+        count = Sum(
+            [
+                If(person_vars[index] == group_index, 1, 0)
+                for index, _ in enumerate(persons)
+            ]
+        )
         solver.add(count <= capacity)
     # score pro person berechnen
     score_per_person = [
-        Sum([
-            If(person_vars[index] == groups_map[group], score, 0)
-            for group, score in p.preferred_with_scores.items()
-        ])
+        Sum(
+            [
+                If(person_vars[index] == groups_map[group], score, 0)
+                for group, score in p.preferred_with_scores.items()
+            ]
+        )
         for index, p in enumerate(persons)
     ]
     # score-optimierung
@@ -65,11 +71,9 @@ def solve_assignment(persons, capacity):
         for index, p in enumerate(persons):
             group_index = model[person_vars[index]].as_long()
             assigned_group = groups[group_index]
-            assignments.append([
-                p.name,
-                assigned_group,
-                p.preferred_with_scores.get(assigned_group, 0)
-            ])
+            assignments.append(
+                [p.name, assigned_group, p.preferred_with_scores.get(assigned_group, 0)]
+            )
         df = pd.DataFrame(assignments, columns=[NAME_COL, GROUP_COL, SCORE_COL])
         return df
     else:

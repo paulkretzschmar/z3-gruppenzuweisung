@@ -1,15 +1,19 @@
 import pandas as pd
 from streamlit_prototype.app.globals import SCORE_COL
 
+
 def present_metrics(metrics):
     return pd.DataFrame(
-        [{
-            "Teilnehmende": metrics["participants"],
-            "Gruppen": metrics["groups"],
-            "ohne Wunschgruppe": metrics["zero_scores"],
-            "Score Durchschnitt": f"{metrics['average_score']:.1f}",
-        }]
+        [
+            {
+                "Teilnehmende": metrics["participants"],
+                "Gruppen": metrics["groups"],
+                "ohne Wunschgruppe": metrics["zero_scores"],
+                "Score Durchschnitt": f"{metrics['average_score']:.1f}",
+            }
+        ]
     ).astype(str)
+
 
 def style_score(assignment):
     max_score = assignment[SCORE_COL].max()
