@@ -44,17 +44,16 @@ def analyze_unsat(persons, capacity):
     ]
     # ursache für unerfüllbarkeit finden
     if groups_length <= 0:
-        message = "Es wurden keine Gruppen gefunden"
+        message = "Es wurden keine Gruppen gefunden. Überprüfen Sie die CSV-Datei"
     elif max_capacity < len(persons):
         message = (
             "Die Kapazität reicht nicht für alle Teilnehmenden aus:\n\n"
             f"- {len(persons)} Teilnehmende\n"
-            f"- {groups_length} Gruppen\n"
-            f"- insgesamt {max_capacity} Plätze"
+            f"- {groups_length} Gruppen (insgesamt {max_capacity} Plätze)\n"
         )
     elif groups_with_too_many_exclusions:
         group_list = "\n".join(
             f"- {group}" for group in groups_with_too_many_exclusions
         )
-        message = f"Folgende Gruppen wurden zu häufig ausgeschlossen:\n{group_list}"
+        message = f"Folgende Gruppen wurden von zu vielen Teilnehmenden ausgeschlossen:\n{group_list}"
     return message
