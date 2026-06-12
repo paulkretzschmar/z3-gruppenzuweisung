@@ -42,14 +42,14 @@ def test_analyze_unsat_no_groups():
 
 
 def test_analyze_unsat_insufficient_capacity():
-    persons = [Person("A", {}, []), Person("B", {}, [])]
+    persons = [Person("A", {"G1": 2}, []), Person("B", {"G1": 2}, [])]
     groups = find_groups(persons)
     message = analyze_unsat(persons, groups, capacity=1)
     assert "Kapazität reicht nicht" in message
 
 
 def test_analyze_unsat_too_many_exclusions():
-    persons = [Person("A", {}, ["G1"]), Person("B", {}, ["G1"])]
+    persons = [Person("A", {"G2": 2}, ["G1"]), Person("B", {}, ["G1"])]
     groups = find_groups(persons)
     message = analyze_unsat(persons, groups, capacity=1)
     assert "zu häufig ausgeschlossen" in message

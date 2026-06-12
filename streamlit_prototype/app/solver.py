@@ -11,7 +11,7 @@ def solve_assignment(persons, groups, capacity):
     # initialisieren
     solver = Optimize()
     # timeout für crashes
-    solver.set("timeout", 10000)
+    solver.set("timeout", 30000)
     # guard conditions
     if not groups:
         return None
