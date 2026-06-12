@@ -52,7 +52,8 @@ def test_solve_assignment_prefers_higher_score():
     persons = [
         Person("Alice", {"Gruppe A": 4, "Gruppe B": 3}, []),
     ]
-    df = solve_assignment(persons, capacity=1)
+    groups = find_groups(persons)
+    df = solve_assignment(persons, groups, capacity=1)
     assert df is not None
     assert df.iloc[0][GROUP_COL] == "Gruppe A"
     assert df.iloc[0][SCORE_COL] == 4
@@ -60,5 +61,13 @@ def test_solve_assignment_prefers_higher_score():
 
 def test_solve_assignment_empty_persons():
     persons = []
-    df = solve_assignment(persons, capacity=1)
+    groups = find_groups(persons)
+    df = solve_assignment(persons, groups, capacity=1)
+    assert df is None
+
+
+def test_solve_assignment_no_groups():
+    persons = [Person("Alice", {}, [])]
+    groups = find_groups(persons)
+    df = solve_assignment(persons, groups, capacity=1)
     assert df is None

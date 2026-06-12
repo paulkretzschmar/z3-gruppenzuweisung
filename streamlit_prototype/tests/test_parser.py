@@ -26,11 +26,12 @@ def test_parse_csv_missing_values():
         """Vollständiger Name,Erstwunsch,Zweitwunsch,Ausschluss 1
         Alice,Gruppe A,,Gruppe C"""
     )
-    persons = parse_csv(csv)
+    persons, groups = parse_csv(csv)
     assert len(persons) == 1
     assert persons[0].name == "Alice"
     assert persons[0].preferred_with_scores == {"Gruppe A": 4}
     assert persons[0].excluded == ["Gruppe C"]
+    assert set(groups) == {"Gruppe A", "Gruppe C"}
 
 
 def test_parse_csv_no_exclusions():
@@ -38,9 +39,10 @@ def test_parse_csv_no_exclusions():
         """Vollständiger Name,Erstwunsch,Zweitwunsch
         Alice,Gruppe A,Gruppe B"""
     )
-    persons = parse_csv(csv)
+    persons, groups = parse_csv(csv)
     assert persons[0].preferred_with_scores == {"Gruppe A": 4, "Gruppe B": 3}
     assert persons[0].excluded == []
+    assert set(groups) == {"Gruppe A", "Gruppe B"}
 
 
 def test_parse_csv_strips_whitespace():
@@ -48,9 +50,10 @@ def test_parse_csv_strips_whitespace():
         """Vollständiger Name,Ausschluss 1,Ausschluss 2
         Alice , Gruppe A , Gruppe B """
     )
-    persons = parse_csv(csv)
+    persons, groups = parse_csv(csv)
     assert persons[0].name == "Alice"
     assert persons[0].excluded == ["Gruppe A", "Gruppe B"]
+    assert set(groups) == {"Gruppe A", "Gruppe B"}
 
 
 def test_parse_csv_no_preferences():
@@ -58,8 +61,9 @@ def test_parse_csv_no_preferences():
         """Vollständiger Name
         Alice"""
     )
-    persons = parse_csv(csv)
+    persons, groups = parse_csv(csv)
     assert len(persons) == 1
     assert persons[0].name == "Alice"
     assert persons[0].preferred_with_scores == {}
     assert persons[0].excluded == []
+    assert len(groups) == 0

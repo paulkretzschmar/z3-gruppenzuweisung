@@ -8,10 +8,7 @@ def analyze_scores(assignment):
     max_score = assignment[SCORE_COL].max()
     zero_scores = (assignment[SCORE_COL] == 0).sum()
     if zero_scores > 0 and max_score != 0:
-        message = (
-            f"{zero_scores} Teilnehmende konnten keiner "
-            "bevorzugten Gruppe zugewiesen werden"
-        )
+        message = f"{zero_scores} Teilnehmende konnten keiner bevorzugten Gruppe zugewiesen werden"
     return message
 
 
