@@ -9,7 +9,7 @@ def test_parse_csv_standard():
         Alice,Gruppe A,Gruppe B,Gruppe C,Gruppe D
         Bob,Gruppe B,Gruppe C,Gruppe D,Gruppe E"""
     )
-    persons = parse_csv(csv)
+    persons, groups = parse_csv(csv)
     assert len(persons) == 2
     assert persons[0].name == "Alice"
     assert persons[0].preferred_with_scores == {"Gruppe A": 4, "Gruppe B": 3}
@@ -17,6 +17,8 @@ def test_parse_csv_standard():
     assert persons[1].name == "Bob"
     assert persons[1].preferred_with_scores == {"Gruppe B": 4, "Gruppe C": 3}
     assert persons[1].excluded == ["Gruppe D", "Gruppe E"]
+    assert "Gruppe A" in groups
+    assert len(groups) == 5
 
 
 def test_parse_csv_missing_values():

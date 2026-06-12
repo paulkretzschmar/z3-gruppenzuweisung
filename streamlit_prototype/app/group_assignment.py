@@ -83,13 +83,13 @@ if assign_clicked:
     if file is not None:
         try:
             # zuweisungs-logik
-            persons = parse_csv(file)
-            assignment = solve_assignment(persons, capacity)
+            persons, groups = parse_csv(file)
+            assignment = solve_assignment(persons, groups, capacity)
             if assignment is not None:
                 st.session_state["assignment"] = assignment
             else:
                 st.session_state.pop("assignment", None)
-                message = analyze_unsat(persons, capacity)
+                message = analyze_unsat(persons, groups, capacity)
                 st.warning(message)
         except ValueError as error:
             st.session_state.pop("assignment", None)

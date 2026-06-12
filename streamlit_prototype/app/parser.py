@@ -33,8 +33,10 @@ def parse_csv(file):
             preferred_columns.append(col)
         elif any(k in col.lower() for k in EXCLUDED_KEYWORDS):
             excluded_columns.append(col)
-    # personen erstellen
+    # listen erstellen
     persons = []
+    groups = set()
+    # listen füllen
     for index, row in df.iterrows():
         name = normalize_value(row[NAME_COL])
         if name is None:
@@ -46,12 +48,14 @@ def parse_csv(file):
             if group is not None and group not in preferred_with_scores:
                 score = max_score - preference_index
                 preferred_with_scores[group] = score
+                groups.add(group)
         excluded = []
         for col in excluded_columns:
             group = normalize_value(row[col])
             if group is not None and group not in excluded:
                 excluded.append(group)
+                groups.add(group)
         persons.append(Person(name, preferred_with_scores, excluded))
     if not persons:
         raise ValueError("Die CSV enthält keine Teilnehmenden.")
-    return persons
+    return persons, sorted(list(groups))

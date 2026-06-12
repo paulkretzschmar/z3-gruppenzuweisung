@@ -7,25 +7,11 @@ from streamlit_prototype.app.globals import (
 )
 
 
-def find_groups(persons):
-    groups = []
-    for p in persons:
-        for group in p.preferred_with_scores.keys():
-            if group not in groups:
-                groups.append(group)
-        for group in p.excluded:
-            if group not in groups:
-                groups.append(group)
-    return groups
-
-
-def solve_assignment(persons, capacity):
+def solve_assignment(persons, groups, capacity):
     # initialisieren
     solver = Optimize()
     # timeout für crashes
     solver.set("timeout", 10000)
-    # alle gruppen finden
-    groups = find_groups(persons)
     # guard conditions
     if not groups:
         return None

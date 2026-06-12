@@ -1,4 +1,3 @@
-from streamlit_prototype.app.solver import find_groups
 from streamlit_prototype.app.globals import GROUP_COL, SCORE_COL
 
 
@@ -26,11 +25,10 @@ def calc_metrics(assignment):
     }
 
 
-def analyze_unsat(persons, capacity):
+def analyze_unsat(persons, groups, capacity):
     # default message
     message = "Keine gültige Zuteilung gefunden"
     # daten sammeln
-    groups = find_groups(persons)
     groups_length = len(groups)
     max_capacity = groups_length * capacity
     exclusions_per_group = {}
