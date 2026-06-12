@@ -52,5 +52,5 @@ def test_analyze_unsat_too_many_exclusions():
     persons = [Person("A", {"G2": 2}, ["G1"]), Person("B", {}, ["G1"])]
     groups = find_groups(persons)
     message = analyze_unsat(persons, groups, capacity=1)
-    assert "zu häufig ausgeschlossen" in message
+    assert "von zu vielen Teilnehmenden ausgeschlossen" in message
     assert "G1" in message

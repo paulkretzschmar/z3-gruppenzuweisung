@@ -57,7 +57,7 @@ def to_excel_bytes(dataframe):
     return output.getvalue()
 
 
-st.title("Gruppenzuteilung")
+st.title("Gruppenzuteilung mit Z3")
 st.divider()
 # inputs
 file = st.file_uploader(
@@ -75,7 +75,7 @@ with col1:
     assign_clicked = st.button("Zuteilung starten", use_container_width=True)
 with col2:
     # how-to-use link
-    if st.button("How-to-Use anzeigen", use_container_width=True):
+    if st.button("How-to-Use", use_container_width=True):
         st.switch_page("pages/how_to_use.py")
 st.divider()
 # outputs
