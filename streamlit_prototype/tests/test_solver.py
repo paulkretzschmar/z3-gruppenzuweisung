@@ -1,6 +1,6 @@
-from streamlit_prototype.app.solver import *
+from streamlit_prototype.app.solver import solve_assignment, find_groups
 from streamlit_prototype.app.parser import Person
-from streamlit_prototype.app.globals import *
+from streamlit_prototype.app.globals import NAME_COL, GROUP_COL, SCORE_COL
 
 
 # find_groups tests
