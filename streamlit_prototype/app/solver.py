@@ -20,6 +20,26 @@ def solve_assignment(persons, groups, capacity):
     for i in range(len(persons)):
         for j in range(len(groups)):
             assign[(i, j)] = Bool(f"a_{i}_{j}")
+
+    # symmetry-breaking für Personen mit identischen Wünschen
+    signatures = {}
+    for i, person in enumerate(persons):
+        signature = (
+            tuple(sorted(person.preferred_with_scores.items())),
+            tuple(sorted(person.excluded)),
+        )
+
+        signatures.setdefault(signature, []).append(i)
+    for indices in signatures.values():
+        if len(indices) < 2:
+            continue
+        for k in range(len(indices) - 1):
+            i1 = indices[k]
+            i2 = indices[k + 1]
+            for j in range(len(groups)):
+                left = Sum([If(assign[(i1, g)], 1, 0) for g in range(j + 1)])
+                right = Sum([If(assign[(i2, g)], 1, 0) for g in range(j + 1)])
+                solver.add(left >= right)
     # eine gruppe pro person
     for i in range(len(persons)):
         solver.add(Sum([If(assign[(i, j)], 1, 0) for j in range(len(groups))]) == 1)
