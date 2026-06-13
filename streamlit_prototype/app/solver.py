@@ -1,5 +1,5 @@
 import pandas as pd
-from z3 import If, Int, Optimize, Or, Sum, sat
+from z3 import Optimize, If, Int, Or, Sum, sat
 from streamlit_prototype.app.globals import (
     NAME_COL,
     GROUP_COL,
@@ -7,15 +7,12 @@ from streamlit_prototype.app.globals import (
 )
 
 
-def solve_assignment(persons, groups, capacity):
+def build_problem(persons, groups, capacity):
     # initialisieren
     solver = Optimize()
     # timeout für crashes
     solver.set("timeout", 30000)
-    # guard conditions
-    if not persons or not groups or (len(persons) > len(groups) * capacity):
-        return None
-    # variablen
+    # vars erstellen
     groups_map = {group: i for i, group in enumerate(groups)}
     person_vars = []
     score_per_person = []
@@ -39,25 +36,49 @@ def solve_assignment(persons, groups, capacity):
         solver.add(count <= capacity)
     # zielfunktionen
     zero_scores = Sum([If(score == 0, 1, 0) for score in score_per_person])
-    #min_score = Int("min_score")
-    #for score in score_per_person:
-    #    solver.add(min_score <= score)
-    #total_score = Sum(score_per_person)
-    # optimierungen
-    solver.minimize(zero_scores)
-    #solver.maximize(min_score)
-    #solver.maximize(total_score)
-    # solven
-    status = solver.check()
-    if status == sat:
-        model = solver.model()
-        assignments = []
-        for index, p in enumerate(persons):
-            group_index = model[person_vars[index]].as_long()
-            assigned_group = groups[group_index]
-            assignments.append(
-                [p.name, assigned_group, p.preferred_with_scores.get(assigned_group, 0)]
-            )
-        return pd.DataFrame(assignments, columns=[NAME_COL, GROUP_COL, SCORE_COL])
-    else:
+    total_score = Sum(score_per_person)
+    # zippen
+    return (solver, person_vars, zero_scores, total_score)
+
+
+def solve_assignment(persons, groups, capacity):
+    # guard conditions
+    if not persons or not groups or (len(persons) > len(groups) * capacity):
         return None
+    # erstes problem bauen
+    problem = build_problem(persons, groups, capacity)
+    if problem is None:
+        return None
+    # entzippen
+    solver, person_vars, zero_scores, total_score = problem
+    # erste optimierung
+    solver.minimize(zero_scores)
+    # auf lösbarkeit prüfen
+    status = solver.check()
+    if status != sat:
+        return None
+    # optimierung merken
+    model = solver.model()
+    best_zero = model.evaluate(zero_scores, model_completion=True).as_long()
+    # zweites problem bauen und entzippen
+    problem = build_problem(persons, groups, capacity)
+    solver, person_vars, zero_scores, total_score = problem
+    # vorherige optimierung übernehmen
+    solver.add(zero_scores == best_zero)
+    # zweite optimierung
+    solver.maximize(total_score)
+    # auf lösbarkeit prüfen
+    status = solver.check()
+    if status != sat:
+        return None
+    # finale zuweisung extrahieren
+    model = solver.model()
+    assignments = []
+    for index, p in enumerate(persons):
+        group_index = model[person_vars[index]].as_long()
+        assigned_group = groups[group_index]
+        assignments.append(
+            [p.name, assigned_group, p.preferred_with_scores.get(assigned_group, 0)]
+        )
+    # zuweisung zurückgeben
+    return pd.DataFrame(assignments, columns=[NAME_COL, GROUP_COL, SCORE_COL])
