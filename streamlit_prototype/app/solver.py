@@ -1,5 +1,5 @@
 import pandas as pd
-from z3 import Optimize, Bool, If, Sum, sat
+from z3 import Optimize, Bool, If, Or, Sum, sat
 from streamlit_prototype.app.globals import (
     NAME_COL,
     GROUP_COL,
@@ -50,23 +50,19 @@ def solve_assignment(persons, groups, capacity):
         solver.add(
             Sum([If(assign[(i, j)], 1, 0) for i in range(len(persons))]) <= capacity
         )
-    # zielfunktionen
-    score_terms = []
-    zero_score_terms = []
+    # zielfunktion als soft-constraints
     for i, person in enumerate(persons):
-        person_score = Sum(
-            [
-                If(assign[(i, j)], person.preferred_with_scores.get(groups[j], 0), 0)
-                for j in range(len(groups))
-            ]
-        )
-        zero_score_terms.append(If(person_score == 0, 1, 0))
-        score_terms.append(person_score)
-    total_zero_scores = Sum(zero_score_terms)
-    total_score = Sum(score_terms)
-    # optimierungen
-    solver.minimize(total_zero_scores)
-    solver.maximize(total_score)
+        preferred_groups = []
+        for j, group in enumerate(groups):
+            score = person.preferred_with_scores.get(group)
+            if score is None:
+                continue
+            preferred_groups.append(assign[(i, j)])
+            weight = 10**score
+            solver.add_soft(assign[(i, j)], weight=str(weight))
+        # person bekommt irgendeinen wunsch
+        if preferred_groups:
+            solver.add_soft(Or(preferred_groups), weight="1000000")
     # auf lösbarkeit prüfen
     if solver.check() != sat:
         return None
