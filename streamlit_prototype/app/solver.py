@@ -39,10 +39,14 @@ def solve_assignment(persons, groups, capacity):
         solver.add(count <= capacity)
     # zielfunktionen
     zero_scores = Sum([If(score == 0, 1, 0) for score in score_per_person])
-    total_score = Sum(score_per_person)
+    #min_score = Int("min_score")
+    #for score in score_per_person:
+    #    solver.add(min_score <= score)
+    #total_score = Sum(score_per_person)
     # optimierungen
     solver.minimize(zero_scores)
-    solver.maximize(total_score)
+    #solver.maximize(min_score)
+    #solver.maximize(total_score)
     # solven
     status = solver.check()
     if status == sat:
