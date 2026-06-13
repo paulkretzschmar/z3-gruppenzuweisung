@@ -26,7 +26,6 @@ def solve_assignment(persons, groups, capacity):
             tuple(sorted(person.preferred_with_scores.items())),
             tuple(sorted(person.excluded)),
         )
-
         signatures.setdefault(signature, []).append(i)
     for indices in signatures.values():
         if len(indices) < 2:
