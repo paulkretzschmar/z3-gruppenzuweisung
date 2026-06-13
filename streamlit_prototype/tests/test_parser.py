@@ -12,10 +12,10 @@ def test_parse_csv_standard():
     persons, groups = parse_csv(csv)
     assert len(persons) == 2
     assert persons[0].name == "Alice"
-    assert persons[0].preferred_with_scores == {"Gruppe A": 4, "Gruppe B": 3}
+    assert persons[0].preferred_with_scores == {"Gruppe A": 2, "Gruppe B": 1}
     assert persons[0].excluded == ["Gruppe C", "Gruppe D"]
     assert persons[1].name == "Bob"
-    assert persons[1].preferred_with_scores == {"Gruppe B": 4, "Gruppe C": 3}
+    assert persons[1].preferred_with_scores == {"Gruppe B": 2, "Gruppe C": 1}
     assert persons[1].excluded == ["Gruppe D", "Gruppe E"]
     assert "Gruppe A" in groups
     assert len(groups) == 5
@@ -29,7 +29,7 @@ def test_parse_csv_missing_values():
     persons, groups = parse_csv(csv)
     assert len(persons) == 1
     assert persons[0].name == "Alice"
-    assert persons[0].preferred_with_scores == {"Gruppe A": 4}
+    assert persons[0].preferred_with_scores == {"Gruppe A": 2}
     assert persons[0].excluded == ["Gruppe C"]
     assert set(groups) == {"Gruppe A", "Gruppe C"}
 
@@ -40,7 +40,7 @@ def test_parse_csv_no_exclusions():
         Alice,Gruppe A,Gruppe B"""
     )
     persons, groups = parse_csv(csv)
-    assert persons[0].preferred_with_scores == {"Gruppe A": 4, "Gruppe B": 3}
+    assert persons[0].preferred_with_scores == {"Gruppe A": 2, "Gruppe B": 1}
     assert persons[0].excluded == []
     assert set(groups) == {"Gruppe A", "Gruppe B"}
 

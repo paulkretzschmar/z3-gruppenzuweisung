@@ -42,17 +42,16 @@ def parse_csv(file):
         if name is None:
             raise ValueError(f"In Zeile {index + 2} fehlt der Name.")
         preferred_with_scores = {}
-        num_preferences = len(preferred_columns)
+        max_score = len(preferred_columns)
         for preference_index, col in enumerate(preferred_columns):
             group = normalize_value(row[col])
-            if group is not None and group not in preferred_with_scores:
-                score = 2 ** (num_preferences - preference_index - 1)
-                preferred_with_scores[group] = score
+            if group:
+                preferred_with_scores[group] = max_score - preference_index
                 groups.add(group)
         excluded = []
         for col in excluded_columns:
             group = normalize_value(row[col])
-            if group is not None and group not in excluded:
+            if group:
                 excluded.append(group)
                 groups.add(group)
         persons.append(Person(name, preferred_with_scores, excluded))

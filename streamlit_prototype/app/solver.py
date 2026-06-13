@@ -7,69 +7,49 @@ from streamlit_prototype.app.globals import (
 )
 
 
-def build_problem(persons, groups, capacity):
+def solve_assignment(persons, groups, capacity):
     # initialisieren
     solver = Optimize()
+    solver.set(priority="lex")
     # timeout für crashes
     solver.set("timeout", 30000)
-    # vars erstellen
-    groups_map = {group: i for i, group in enumerate(groups)}
-    person_vars = []
-    score_per_person = []
-    for i, p in enumerate(persons):
-        x = Int(f"person_{i}")
-        person_vars.append(x)
-        # ausschlüsse pro person
-        allowed_indices = [groups_map[g] for g in groups if g not in p.excluded]
-        if not allowed_indices:
-            return None
-        solver.add(Or([x == idx for idx in allowed_indices]))
-        # score pro person
-        p_score = Sum(
-            [If(x == groups_map[g], s, 0) for g, s in p.preferred_with_scores.items()]
-        )
-        score_per_person.append(p_score)
-    # kapazität
-    for group in groups:
-        group_index = groups_map[group]
-        count = Sum([If(pv == group_index, 1, 0) for pv in person_vars])
-        solver.add(count <= capacity)
-    # zielfunktionen
-    zero_scores = Sum([If(score == 0, 1, 0) for score in score_per_person])
-    total_score = Sum(score_per_person)
-    # zippen
-    return (solver, person_vars, zero_scores, total_score)
-
-
-def solve_assignment(persons, groups, capacity):
     # guard conditions
     if not persons or not groups or (len(persons) > len(groups) * capacity):
         return None
-    # erstes problem bauen
-    problem = build_problem(persons, groups, capacity)
-    if problem is None:
-        return None
-    # entzippen
-    solver, person_vars, zero_scores, total_score = problem
-    # erste optimierung
-    solver.minimize(zero_scores)
-    # auf lösbarkeit prüfen
-    status = solver.check()
-    if status != sat:
-        return None
-    # optimierung merken
-    model = solver.model()
-    best_zero = model.evaluate(zero_scores, model_completion=True).as_long()
-    # zweites problem bauen und entzippen
-    problem = build_problem(persons, groups, capacity)
-    solver, person_vars, zero_scores, total_score = problem
-    # vorherige optimierung übernehmen
-    solver.add(zero_scores == best_zero)
-    # zweite optimierung
+    # vars erstellen
+    group_indices = {g: i for i, g in enumerate(groups)}
+    person_vars = []
+    score_vars = []
+    zero_scores = []
+    for i, p in enumerate(persons):
+        x = Int(f"person_{i}")
+        person_vars.append(x)
+        # ausschlüsse
+        allowed_indices = [group_indices[g] for g in groups if g not in p.excluded]
+        if not allowed_indices:
+            return None
+        solver.add(Or([x == idx for idx in allowed_indices]))
+        # scores
+        score_map = {group_indices[g]: s for g, s in p.preferred_with_scores.items()}
+        score_var = Int(f"score_{i}")
+        #
+        solver.add(score_var == Sum([If(x == gi, s, 0) for gi, s in score_map.items()]))
+        score_vars.append(score_var)
+        # bad assignment (score == 0)
+        zero_scores.append(If(score_var == 0, 1, 0))
+    # kapazität
+    for group in groups:
+        gi = group_indices[group]
+        count = Sum([If(pv == gi, 1, 0) for pv in person_vars])
+        solver.add(count <= capacity)
+    # zielfunktionen
+    total_zero_scores = Sum(zero_scores)
+    total_score = Sum(score_vars)
+    # optimierungen
+    solver.minimize(total_zero_scores)
     solver.maximize(total_score)
     # auf lösbarkeit prüfen
-    status = solver.check()
-    if status != sat:
+    if solver.check() != sat:
         return None
     # finale zuweisung extrahieren
     model = solver.model()
