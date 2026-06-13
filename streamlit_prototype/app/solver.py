@@ -13,8 +13,6 @@ def solve_assignment(persons, groups, capacity):
         return None
     # initialisieren
     solver = Optimize()
-    solver.set("timeout", 30000)
-    solver.set(priority="lex")
     # matrix für person-zu-gruppe-assingnment
     assign = {}
     for i in range(len(persons)):
