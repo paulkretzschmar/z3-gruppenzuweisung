@@ -13,7 +13,7 @@ def solve_assignment(persons, groups, capacity):
     # timeout für crashes
     solver.set("timeout", 30000)
     # guard conditions
-    if not groups:
+    if not persons or not groups or (len(persons) > len(groups) * capacity):
         return None
     # variablen
     groups_map = {group: i for i, group in enumerate(groups)}
