@@ -13,12 +13,12 @@ def solve_assignment(persons, groups, capacity):
         return None
     # initialisieren
     solver = Optimize()
+    solver.set(priority="lex")
     # matrix für person-zu-gruppe-assingnment
     assign = {}
     for i in range(len(persons)):
         for j in range(len(groups)):
             assign[(i, j)] = Bool(f"a_{i}_{j}")
-
     # symmetry-breaking für Personen mit identischen Wünschen
     signatures = {}
     for i, person in enumerate(persons):
