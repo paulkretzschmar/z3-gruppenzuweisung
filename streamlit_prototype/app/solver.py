@@ -37,14 +37,6 @@ def solve_assignment(persons, groups, capacity):
         group_index = groups_map[group]
         count = Sum([If(pv == group_index, 1, 0) for pv in person_vars])
         solver.add(count <= capacity)
-    # symmetrie brechen
-    for i in range(len(persons) - 1):
-        p1 = persons[i]
-        p2 = persons[i + 1]
-        same_preferences = p1.preferred_with_scores == p2.preferred_with_scores
-        same_exclusions = set(p1.excluded) == set(p2.excluded)
-        if same_preferences and same_exclusions:
-            solver.add(person_vars[i] <= person_vars[i + 1])
     # zielfunktionen
     zero_scores = Sum([If(score == 0, 1, 0) for score in score_per_person])
     total_score = Sum(score_per_person)
@@ -53,14 +45,15 @@ def solve_assignment(persons, groups, capacity):
     solver.maximize(total_score)
     # solven
     status = solver.check()
-    if status != sat:
+    if status == sat:
+        model = solver.model()
+        assignments = []
+        for index, p in enumerate(persons):
+            group_index = model[person_vars[index]].as_long()
+            assigned_group = groups[group_index]
+            assignments.append(
+                [p.name, assigned_group, p.preferred_with_scores.get(assigned_group, 0)]
+            )
+        return pd.DataFrame(assignments, columns=[NAME_COL, GROUP_COL, SCORE_COL])
+    else:
         return None
-    model = solver.model()
-    assignments = []
-    for index, p in enumerate(persons):
-        group_index = model[person_vars[index]].as_long()
-        assigned_group = groups[group_index]
-        assignments.append(
-            [p.name, assigned_group, p.preferred_with_scores.get(assigned_group, 0)]
-        )
-    return pd.DataFrame(assignments, columns=[NAME_COL, GROUP_COL, SCORE_COL])
