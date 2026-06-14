@@ -1,6 +1,6 @@
 import pandas as pd
 from z3 import Optimize, Bool, If, Sum, Not, sat
-from utils.constants import (
+from .constants import (
     NAME_COL,
     GROUP_COL,
     SCORE_COL,

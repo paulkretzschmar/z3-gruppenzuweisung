@@ -1,6 +1,6 @@
 import pandas as pd
 from dataclasses import dataclass
-from utils.constants import (
+from .constants import (
     NAME_COL,
     PREFERRED_KEYWORDS,
     EXCLUDED_KEYWORDS,

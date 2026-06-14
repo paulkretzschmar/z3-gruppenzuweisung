@@ -1,5 +1,5 @@
 import pandas as pd
-from utils.constants import SCORE_COL
+from .constants import SCORE_COL
 
 
 def present_metrics(metrics):
