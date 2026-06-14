@@ -2,10 +2,10 @@ import streamlit as st
 import pandas as pd
 from io import BytesIO
 from hashlib import sha256
-from streamlit_prototype.app.parser import parse_csv
-from streamlit_prototype.app.solver import solve_assignment
-from streamlit_prototype.app.presenter import style_score, present_metrics
-from streamlit_prototype.app.analyzer import (
+from streamlit_prototype.app.utils.parser import parse_csv
+from streamlit_prototype.app.utils.solver import solve_assignment
+from streamlit_prototype.app.utils.presenter import style_score, present_metrics
+from streamlit_prototype.app.utils.analyzer import (
     analyze_scores,
     analyze_unsat,
     calc_metrics,

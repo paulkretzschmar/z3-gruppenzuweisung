@@ -1,6 +1,6 @@
-from streamlit_prototype.app.solver import solve_assignment
-from streamlit_prototype.app.parser import Person
-from streamlit_prototype.app.globals import NAME_COL, GROUP_COL, SCORE_COL
+from streamlit_prototype.app.utils.solver import solve_assignment
+from streamlit_prototype.app.utils.parser import Person
+from streamlit_prototype.app.utils.constants import NAME_COL, GROUP_COL, SCORE_COL
 
 
 # Hilfsmethode für solver-tests

@@ -1,5 +1,5 @@
 import pandas as pd
-from streamlit_prototype.app.globals import SCORE_COL
+from streamlit_prototype.app.utils.constants import SCORE_COL
 
 
 def present_metrics(metrics):

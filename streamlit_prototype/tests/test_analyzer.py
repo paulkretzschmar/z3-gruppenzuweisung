@@ -1,8 +1,8 @@
 import pandas as pd
-from streamlit_prototype.app.analyzer import analyze_scores, analyze_unsat, calc_metrics
+from streamlit_prototype.app.utils.analyzer import analyze_scores, analyze_unsat, calc_metrics
 from streamlit_prototype.tests.test_solver import find_groups
-from streamlit_prototype.app.parser import Person
-from streamlit_prototype.app.globals import NAME_COL, GROUP_COL, SCORE_COL
+from streamlit_prototype.app.utils.parser import Person
+from streamlit_prototype.app.utils.constants import NAME_COL, GROUP_COL, SCORE_COL
 
 
 # analyze_score tests
