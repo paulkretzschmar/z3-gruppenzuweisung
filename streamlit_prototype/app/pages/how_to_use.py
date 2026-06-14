@@ -1,6 +1,6 @@
 import streamlit as st
 from pathlib import Path
-from streamlit_prototype.app.globals import (
+from utils.constants import (
     PREFERRED_KEYWORDS,
     EXCLUDED_KEYWORDS,
 )

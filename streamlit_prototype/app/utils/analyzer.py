@@ -1,4 +1,4 @@
-from streamlit_prototype.app.globals import GROUP_COL, SCORE_COL
+from utils.constants import GROUP_COL, SCORE_COL
 
 
 def analyze_scores(assignment):
