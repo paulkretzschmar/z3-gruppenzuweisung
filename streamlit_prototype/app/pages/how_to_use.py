@@ -1,6 +1,6 @@
 import streamlit as st
 from pathlib import Path
-from streamlit_prototype.app.globals import (
+from streamlit_prototype.app.utils.constants import (
     PREFERRED_KEYWORDS,
     EXCLUDED_KEYWORDS,
 )
@@ -85,7 +85,7 @@ st.markdown(
     """
 )
 if st.button("Zur Gruppenzuteilung", use_container_width=True):
-    st.switch_page("group_assignment.py")
+    st.switch_page("pages/group_assignment.py")
 st.divider()
 st.subheader("5. Ergebnis prüfen")
 st.markdown(
