@@ -1,6 +1,6 @@
 import pandas as pd
 from z3 import Optimize, Bool, If, Sum, sat
-from streamlit_prototype.app.utils.constants import (
+from utils.constants import (
     NAME_COL,
     GROUP_COL,
     SCORE_COL,

@@ -1,6 +1,6 @@
 import pandas as pd
 from dataclasses import dataclass
-from streamlit_prototype.app.utils.constants import (
+from utils.constants import (
     NAME_COL,
     PREFERRED_KEYWORDS,
     EXCLUDED_KEYWORDS,
