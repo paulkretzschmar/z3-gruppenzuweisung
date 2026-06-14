@@ -1,5 +1,5 @@
 import pandas as pd
-from z3 import Optimize, Bool, If, Sum, sat
+from z3 import Optimize, Bool, If, Sum, Not, sat
 from utils.constants import (
     NAME_COL,
     GROUP_COL,
@@ -13,6 +13,7 @@ def solve_assignment(persons, groups, capacity):
         return None
     # initialisieren
     solver = Optimize()
+    solver.set(timeout=40000)
     solver.set(priority="lex")
     # matrix für person-zu-gruppe-assingnment
     assign = {}
@@ -44,7 +45,7 @@ def solve_assignment(persons, groups, capacity):
     for i, person in enumerate(persons):
         for j, group in enumerate(groups):
             if group in person.excluded:
-                solver.add(assign[(i, j)] == False)
+                solver.add(Not(assign[(i, j)]))
     # kapazität
     for j in range(len(groups)):
         solver.add(
