@@ -73,14 +73,12 @@ def solve_assignment(persons, groups, capacity):
     solver.minimize(total_zero_scores)
     solver.maximize(total_score)
     # zeit-tracking für initialisierung und erstellung
-    logger.info("   Erstellt fertig nach %.3fs", time.perf_counter() - start)
+    logger.info("  Erstellung fertig nach %.3fs", time.perf_counter() - start)
     # auf lösbarkeit prüfen und optimieren + zeit-tracking
     optimize_start = time.perf_counter()
     if solver.check() != sat:
         return None
-    logger.info(
-        "   Optimierung fertig nach %.3fs", time.perf_counter() - optimize_start
-    )
+    logger.info("  Optimierung fertig nach %.3fs", time.perf_counter() - optimize_start)
     # finale zuweisung extrahieren
     model = solver.model()
     assignments = []
@@ -101,5 +99,5 @@ def solve_assignment(persons, groups, capacity):
     df = pd.DataFrame(assignments, columns=[NAME_COL, GROUP_COL, SCORE_COL])
     df = df.sort_values(by=NAME_COL).reset_index(drop=True)
     # zeit-tracking gesamt
-    logger.info("   Gesamtzeit: %.3fs", time.perf_counter() - start)
+    logger.info("  Gesamtzeit: %.3fs", time.perf_counter() - start)
     return df
