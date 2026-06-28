@@ -1,5 +1,5 @@
-import pandas as pd
 import random
+import pandas as pd
 from dataclasses import dataclass
 from .constants import (
     NAME_COL,

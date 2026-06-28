@@ -1,3 +1,5 @@
+import time
+import logging
 import pandas as pd
 from z3 import Optimize, Bool, If, Sum, Not, sat
 from .constants import (
@@ -6,14 +8,16 @@ from .constants import (
     SCORE_COL,
 )
 
+logger = logging.getLogger(__name__)
+
 
 def solve_assignment(persons, groups, capacity):
     # guard conditions
     if not persons or not groups or (len(persons) > len(groups) * capacity):
         return None
-    # initialisieren
+    # solver und startzeit initialisieren
+    start = time.perf_counter()
     solver = Optimize()
-    solver.set(timeout=40000)
     solver.set(priority="lex")
     # matrix für person-zu-gruppe-assingnment
     assign = {}
@@ -68,9 +72,15 @@ def solve_assignment(persons, groups, capacity):
     # optimierungen
     solver.minimize(total_zero_scores)
     solver.maximize(total_score)
-    # auf lösbarkeit prüfen
+    # zeit-tracking für initialisierung und erstellung
+    logger.info("   Erstellt fertig nach %.3fs", time.perf_counter() - start)
+    # auf lösbarkeit prüfen und optimieren + zeit-tracking
+    optimize_start = time.perf_counter()
     if solver.check() != sat:
         return None
+    logger.info(
+        "   Optimierung fertig nach %.3fs", time.perf_counter() - optimize_start
+    )
     # finale zuweisung extrahieren
     model = solver.model()
     assignments = []
@@ -90,4 +100,6 @@ def solve_assignment(persons, groups, capacity):
     # zuweisung alphabetisch sortieren und zurückgeben
     df = pd.DataFrame(assignments, columns=[NAME_COL, GROUP_COL, SCORE_COL])
     df = df.sort_values(by=NAME_COL).reset_index(drop=True)
+    # zeit-tracking gesamt
+    logger.info("   Gesamtzeit: %.3fs\n", time.perf_counter() - start)
     return df

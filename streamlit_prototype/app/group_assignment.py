@@ -1,5 +1,6 @@
-import streamlit as st
+import logging
 import pandas as pd
+import streamlit as st
 from io import BytesIO
 from hashlib import sha256
 from utils.parser import parse_csv
@@ -10,6 +11,9 @@ from utils.analyzer import (
     analyze_unsat,
     calc_metrics,
 )
+
+logging.basicConfig(level=logging.INFO, format="%(message)s")
+logger = logging.getLogger(__name__)
 
 
 def input_signature(file, capacity):
@@ -83,6 +87,8 @@ if assign_clicked:
     with st.spinner("Zuteilung läuft"):
         if file is not None:
             try:
+                # logger für zeit-tracking
+                logger.info(f"Zeiten für {file.name}")
                 # zuweisungs-logik
                 persons, groups = parse_csv(file)
                 assignment = solve_assignment(persons, groups, capacity)
