@@ -97,9 +97,9 @@ def solve_assignment(persons, groups, capacity):
                 person.preferred_with_scores.get(assigned_group, 0),
             ]
         )
-    # zuweisung alphabetisch sortieren und zurückgeben
+    # zuweisung alphabetisch sortieren
     df = pd.DataFrame(assignments, columns=[NAME_COL, GROUP_COL, SCORE_COL])
     df = df.sort_values(by=NAME_COL).reset_index(drop=True)
     # zeit-tracking gesamt
-    logger.info("   Gesamtzeit: %.3fs\n", time.perf_counter() - start)
+    logger.info("   Gesamtzeit: %.3fs", time.perf_counter() - start)
     return df
