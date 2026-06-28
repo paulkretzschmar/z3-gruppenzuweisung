@@ -63,7 +63,7 @@ st.divider()
 file = st.file_uploader(
     "CSV-Datei hochladen", type=["csv"], accept_multiple_files=False
 )
-capacity = st.number_input("Kapazität pro Gruppe", min_value=1, value=12)
+capacity = st.number_input("Kapazität pro Gruppe", min_value=1, value=10)
 # input auf veränderung prüfen
 current_input_signature = input_signature(file, capacity)
 if current_input_signature != st.session_state.get("input_signature"):

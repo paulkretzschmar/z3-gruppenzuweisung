@@ -1,4 +1,5 @@
 import pandas as pd
+import random
 from dataclasses import dataclass
 from .constants import (
     NAME_COL,
@@ -58,4 +59,5 @@ def parse_csv(file):
         persons.append(Person(name, preferred_with_scores, excluded))
     if not persons:
         raise ValueError("Die CSV enthält keine Teilnehmenden.")
+    random.shuffle(persons)
     return persons, sorted(list(groups))

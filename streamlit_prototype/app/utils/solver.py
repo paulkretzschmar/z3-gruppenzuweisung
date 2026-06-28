@@ -87,5 +87,7 @@ def solve_assignment(persons, groups, capacity):
                 person.preferred_with_scores.get(assigned_group, 0),
             ]
         )
-    # zuweisung zurückgeben
-    return pd.DataFrame(assignments, columns=[NAME_COL, GROUP_COL, SCORE_COL])
+    # zuweisung alphabetisch sortieren und zurückgeben
+    df = pd.DataFrame(assignments, columns=[NAME_COL, GROUP_COL, SCORE_COL])
+    df = df.sort_values(by=NAME_COL).reset_index(drop=True)
+    return df

@@ -28,6 +28,6 @@ def run_assignment(csv_path, capacity):
 
 if __name__ == "__main__":
     BASE_DIR = Path(__file__).resolve().parent
-    FILE = BASE_DIR.parent.parent / "csv-resources" / "9_mega_balanced.csv"
+    FILE = BASE_DIR.parent.parent / "csv-resources" / "runtime" / "50_green.csv"
     CAPACITY = 12
     run_assignment(str(FILE), CAPACITY)
