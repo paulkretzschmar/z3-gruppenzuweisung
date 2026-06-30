@@ -17,6 +17,7 @@ def solve_assignment(persons, groups, capacity):
     solver.set(priority="lex")
     if settings.USE_TIMER:
         solver.set(timeout=settings.TIMEOUT_MS)
+        logger.info(f"  Timeout set to {settings.TIMEOUT_MS}")
     # matrix für person-zu-gruppe-assingnment
     assign = {}
     for i in range(len(persons)):
@@ -78,7 +79,7 @@ def solve_assignment(persons, groups, capacity):
     if result == unsat:
         logger.warning("  Keine gültige Zuordnung möglich (UNSAT)\n")
         return None
-    if solver.check() != sat:
+    if result != sat:
         logger.warning("  Optimierung abgebrochen (Timeout)\n")
         return None
     logger.info("  Optimierung fertig nach %.3fs", time.perf_counter() - optimize_start)
