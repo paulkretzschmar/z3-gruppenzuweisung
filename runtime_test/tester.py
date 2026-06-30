@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from streamlit_prototype.app.utils.parser import parse_csv
 from streamlit_prototype.app.utils.solver import solve_assignment
-from streamlit_prototype.app.utils.constants import SCORE_COL
+from streamlit_prototype.app.utils.config import settings
 
 RUNTIME_DIR = Path(__file__).resolve().parent.parent / "csv-resources" / "runtime"
 GROUP_CAPACITY = 10
@@ -41,8 +41,8 @@ def run_tests():
             logger.info("  Keine Lösung gefunden!")
             continue
         # Calculate first-wish fulfillment
-        max_score = df[SCORE_COL].max()
-        max_scores = (df[SCORE_COL] == max_score).sum()
+        max_score = df[settings.SCORE_COL].max()
+        max_scores = (df[settings.SCORE_COL] == max_score).sum()
         max_score_percentage = (max_scores / len(df)) * 100
         logger.info(f"  Erfüllte Erstwünsche: {max_score_percentage:.1f}%\n")
     logger.info("=" * 50)

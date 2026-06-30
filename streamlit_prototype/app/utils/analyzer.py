@@ -1,28 +1,28 @@
-from .constants import GROUP_COL, SCORE_COL
+from .config import settings
 
 
 def analyze_scores(assignment):
     # default
     message = None
     # scores überprüfen
-    max_score = assignment[SCORE_COL].max()
-    zero_scores = (assignment[SCORE_COL] == 0).sum()
+    max_score = assignment[settings.SCORE_COL].max()
+    zero_scores = (assignment[settings.SCORE_COL] == 0).sum()
     if zero_scores > 0 and max_score != 0:
         message = f"{zero_scores} Teilnehmende konnten keiner bevorzugten Gruppe zugewiesen werden"
     return message
 
 
 def calc_metrics(assignment):
-    zero_scores = (assignment[SCORE_COL] == 0).sum()
-    max_score = assignment[SCORE_COL].max()
-    max_scores = (assignment[SCORE_COL] == max_score).sum()
+    zero_scores = (assignment[settings.SCORE_COL] == 0).sum()
+    max_score = assignment[settings.SCORE_COL].max()
+    max_scores = (assignment[settings.SCORE_COL] == max_score).sum()
     max_score_percentage = (max_scores / len(assignment)) * 100
     return {
         "participants": len(assignment),
-        "groups": len(assignment[GROUP_COL].value_counts()),
+        "groups": len(assignment[settings.GROUP_COL].value_counts()),
         "zero_scores": zero_scores,
         "max_score_percentage": max_score_percentage,
-        "average_score": assignment[SCORE_COL].mean(),
+        "average_score": assignment[settings.SCORE_COL].mean(),
     }
 
 

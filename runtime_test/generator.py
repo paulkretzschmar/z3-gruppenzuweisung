@@ -93,7 +93,7 @@ def generate_csv(num_students, percentage):
     return rows
 
 
-def main():
+def generate_all():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     for num_students in NUM_STUDENTS_LIST:
         for percentage in PERCENTAGES:
@@ -111,4 +111,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    generate_all()

@@ -1,11 +1,7 @@
 import random
 import pandas as pd
 from dataclasses import dataclass
-from .constants import (
-    NAME_COL,
-    PREFERRED_KEYWORDS,
-    EXCLUDED_KEYWORDS,
-)
+from .config import settings
 
 
 @dataclass(frozen=True)
@@ -24,22 +20,22 @@ def normalize_value(value):
 
 def parse_csv(file):
     df = pd.read_csv(file, dtype=str)
-    if NAME_COL not in df.columns:
-        raise ValueError(f"Die CSV enthält keine Spalte '{NAME_COL}'.")
+    if settings.NAME_COL not in df.columns:
+        raise ValueError(f"Die CSV enthält keine Spalte '{settings.NAME_COL}'.")
     # relevante spalten finden
     preferred_columns = []
     excluded_columns = []
     for col in df.columns:
-        if any(k in col.lower() for k in PREFERRED_KEYWORDS):
+        if any(k in col.lower() for k in settings.PREFERRED_KEYWORDS):
             preferred_columns.append(col)
-        elif any(k in col.lower() for k in EXCLUDED_KEYWORDS):
+        elif any(k in col.lower() for k in settings.EXCLUDED_KEYWORDS):
             excluded_columns.append(col)
     # listen erstellen
     persons = []
     groups = set()
     # listen füllen
     for index, row in df.iterrows():
-        name = normalize_value(row[NAME_COL])
+        name = normalize_value(row[settings.NAME_COL])
         if name is None:
             raise ValueError(f"In Zeile {index + 2} fehlt der Name.")
         preferred_with_scores = {}

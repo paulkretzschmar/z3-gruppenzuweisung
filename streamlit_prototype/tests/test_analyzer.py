@@ -6,20 +6,22 @@ from streamlit_prototype.app.utils.analyzer import (
 )
 from streamlit_prototype.tests.test_solver import find_groups
 from streamlit_prototype.app.utils.parser import Person
-from streamlit_prototype.app.utils.constants import NAME_COL, GROUP_COL, SCORE_COL
+from streamlit_prototype.app.utils.config import settings
 
 
 # analyze_score tests
 def test_analyze_scores_standard():
     df = pd.DataFrame(
-        [["Alice", "G1", 4], ["Bob", "G2", 3]], columns=[NAME_COL, GROUP_COL, SCORE_COL]
+        [["Alice", "G1", 4], ["Bob", "G2", 3]],
+        columns=[settings.NAME_COL, settings.GROUP_COL, settings.SCORE_COL],
     )
     assert analyze_scores(df) is None
 
 
 def test_analyze_scores_with_zero():
     df = pd.DataFrame(
-        [["Alice", "G1", 4], ["Bob", "G2", 0]], columns=[NAME_COL, GROUP_COL, SCORE_COL]
+        [["Alice", "G1", 4], ["Bob", "G2", 0]],
+        columns=[settings.NAME_COL, settings.GROUP_COL, settings.SCORE_COL],
     )
     message = analyze_scores(df)
     assert message is not None
@@ -30,7 +32,7 @@ def test_analyze_scores_with_zero():
 def test_calc_metrics_standard():
     df = pd.DataFrame(
         [["Alice", "G1", 4], ["Bob", "G1", 2], ["Carl", "G2", 0]],
-        columns=[NAME_COL, GROUP_COL, SCORE_COL],
+        columns=[settings.NAME_COL, settings.GROUP_COL, settings.SCORE_COL],
     )
     metrics = calc_metrics(df)
     assert metrics["participants"] == 3
