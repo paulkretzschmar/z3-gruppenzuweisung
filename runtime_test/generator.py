@@ -3,7 +3,7 @@ import csv
 import random
 import math
 
-random.seed(42)
+random.seed(15)
 
 OUTPUT_DIR = os.path.join(
     os.path.dirname(os.path.dirname(__file__)), "csv-resources", "runtime"
