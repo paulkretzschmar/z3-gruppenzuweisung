@@ -38,7 +38,6 @@ def run_tests():
         persons, file_groups = parse_csv(str(filepath))
         df = solve_assignment(persons, file_groups, capacity=GROUP_CAPACITY)
         if df is None:
-            logger.info("  Keine Lösung gefunden!")
             continue
         # Calculate first-wish fulfillment
         max_score = df[settings.SCORE_COL].max()
