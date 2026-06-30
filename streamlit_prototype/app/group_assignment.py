@@ -26,8 +26,6 @@ def input_signature(file, capacity):
 def show_assignment(assignment):
     message = analyze_scores(assignment)
     metrics = calc_metrics(assignment)
-    # erfüllte erstwünsche loggen
-    logger.info(f"  Erfüllte Erstwünsche: {metrics['max_score_percentage']:.1f}%\n")
     # zuteilung
     st.subheader("Optimale Zuteilung")
     if message is not None:

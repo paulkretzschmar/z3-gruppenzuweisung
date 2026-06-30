@@ -14,14 +14,10 @@ def analyze_scores(assignment):
 
 def calc_metrics(assignment):
     zero_scores = (assignment[settings.SCORE_COL] == 0).sum()
-    max_score = assignment[settings.SCORE_COL].max()
-    max_scores = (assignment[settings.SCORE_COL] == max_score).sum()
-    max_score_percentage = (max_scores / len(assignment)) * 100
     return {
         "participants": len(assignment),
         "groups": len(assignment[settings.GROUP_COL].value_counts()),
         "zero_scores": zero_scores,
-        "max_score_percentage": max_score_percentage,
         "average_score": assignment[settings.SCORE_COL].mean(),
     }
 
