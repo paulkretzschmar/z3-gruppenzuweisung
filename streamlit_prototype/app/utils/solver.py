@@ -73,8 +73,8 @@ def solve_assignment(persons, groups, capacity):
     solver.maximize(total_score)
     # zeit-tracking für initialisierung und erstellung
     logger.info("  Erstellung fertig nach %.3fs", time.perf_counter() - start)
-    # auf lösbarkeit prüfen und optimieren + zeit-tracking
     optimize_start = time.perf_counter()
+    # auf lösbarkeit prüfen und optimieren
     result = solver.check()
     if result == unsat:
         logger.warning("  Keine gültige Zuordnung möglich (UNSAT)\n")
