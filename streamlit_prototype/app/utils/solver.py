@@ -1,20 +1,23 @@
+import time
+import logging
 import pandas as pd
-from z3 import Optimize, Bool, If, Sum, Not, Or, sat
-from .constants import (
-    NAME_COL,
-    GROUP_COL,
-    SCORE_COL,
-)
+from z3 import Optimize, Bool, If, Sum, Not, sat, unsat
+from .config import settings
+
+logger = logging.getLogger(__name__)
 
 
 def solve_assignment(persons, groups, capacity):
     # guard conditions
     if not persons or not groups or (len(persons) > len(groups) * capacity):
         return None
-    # initialisieren
+    # solver und startzeit initialisieren
+    start = time.perf_counter()
     solver = Optimize()
-    solver.set(timeout=40000)
     solver.set(priority="lex")
+    if settings.USE_TIMER:
+        solver.set(timeout=settings.TIMEOUT_MS)
+        logger.info(f"  Timeout set to {settings.TIMEOUT_MS}")
     # matrix für person-zu-gruppe-assingnment
     assign = {}
     for i in range(len(persons)):
@@ -64,9 +67,20 @@ def solve_assignment(persons, groups, capacity):
         # person bekommt irgendeinen wunsch
         if preferred_groups:
             solver.add_soft(Or(preferred_groups), weight="1000000")
-    # auf lösbarkeit prüfen
-    if solver.check() != sat:
+    # zeit-tracking für initialisierung und erstellung
+    logger.info("  Erstellung fertig nach %.3fs", time.perf_counter() - start)
+    # auf lösbarkeit prüfen und optimieren + zeit-tracking
+    optimize_start = time.perf_counter()
+    result = solver.check()
+    if result == unsat:
+        logger.warning("  Keine gültige Zuordnung möglich (UNSAT)\n")
         return None
+    if result != sat:
+        logger.warning("  Optimierung abgebrochen (Timeout)\n")
+        return None
+    logger.info("  Optimierung fertig nach %.3fs", time.perf_counter() - optimize_start)
+    # zeit-tracking gesamt
+    logger.info("  Gesamtzeit: %.3fs", time.perf_counter() - start)
     # finale zuweisung extrahieren
     model = solver.model()
     assignments = []
@@ -83,5 +97,9 @@ def solve_assignment(persons, groups, capacity):
                 person.preferred_with_scores.get(assigned_group, 0),
             ]
         )
-    # zuweisung zurückgeben
-    return pd.DataFrame(assignments, columns=[NAME_COL, GROUP_COL, SCORE_COL])
+    # zuweisung alphabetisch sortieren und zurückgeben
+    df = pd.DataFrame(
+        assignments, columns=[settings.NAME_COL, settings.GROUP_COL, settings.SCORE_COL]
+    )
+    df = df.sort_values(by=settings.NAME_COL).reset_index(drop=True)
+    return df

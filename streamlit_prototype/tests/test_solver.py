@@ -1,6 +1,6 @@
 from streamlit_prototype.app.utils.solver import solve_assignment
 from streamlit_prototype.app.utils.parser import Person
-from streamlit_prototype.app.utils.constants import NAME_COL, GROUP_COL, SCORE_COL
+from streamlit_prototype.app.utils.config import settings
 
 
 # Hilfsmethode für solver-tests
@@ -29,8 +29,8 @@ def test_solve_assignment_standard():
     df = solve_assignment(persons, groups, capacity=1)
     assert df is not None
     assert len(df) == 5
-    assert set(df[NAME_COL]) == {"Alice", "Bob", "Carl", "Diana", "Eve"}
-    assert df[GROUP_COL].value_counts().max() <= 1
+    assert set(df[settings.NAME_COL]) == {"Alice", "Bob", "Carl", "Diana", "Eve"}
+    assert df[settings.GROUP_COL].value_counts().max() <= 1
 
 
 def test_solve_assignment_unsat():
@@ -45,7 +45,7 @@ def test_solve_assignment_exclusions():
     groups = find_groups(persons)
     df = solve_assignment(persons, groups, capacity=1)
     assert df is not None
-    assert df.iloc[0][GROUP_COL] == "Gruppe B"
+    assert df.iloc[0][settings.GROUP_COL] == "Gruppe B"
 
 
 def test_solve_assignment_prefers_higher_score():
@@ -55,8 +55,8 @@ def test_solve_assignment_prefers_higher_score():
     groups = find_groups(persons)
     df = solve_assignment(persons, groups, capacity=1)
     assert df is not None
-    assert df.iloc[0][GROUP_COL] == "Gruppe A"
-    assert df.iloc[0][SCORE_COL] == 4
+    assert df.iloc[0][settings.GROUP_COL] == "Gruppe A"
+    assert df.iloc[0][settings.SCORE_COL] == 4
 
 
 def test_solve_assignment_empty_persons():

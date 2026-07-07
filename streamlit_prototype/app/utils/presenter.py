@@ -1,5 +1,5 @@
 import pandas as pd
-from .constants import SCORE_COL
+from .config import settings
 
 
 def present_metrics(metrics):
@@ -16,7 +16,7 @@ def present_metrics(metrics):
 
 
 def style_score(assignment):
-    max_score = assignment[SCORE_COL].max()
+    max_score = assignment[settings.SCORE_COL].max()
 
     def color_score(value):
         if value >= max_score:
@@ -26,4 +26,4 @@ def style_score(assignment):
         else:
             return "background-color: #ffd86b; color: #5c4200;"
 
-    return assignment.style.map(color_score, subset=[SCORE_COL])
+    return assignment.style.map(color_score, subset=[settings.SCORE_COL])

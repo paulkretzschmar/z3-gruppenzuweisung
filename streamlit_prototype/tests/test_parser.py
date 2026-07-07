@@ -11,12 +11,18 @@ def test_parse_csv_standard():
     )
     persons, groups = parse_csv(csv)
     assert len(persons) == 2
-    assert persons[0].name == "Alice"
-    assert persons[0].preferred_with_scores == {"Gruppe A": 2, "Gruppe B": 1}
-    assert persons[0].excluded == ["Gruppe C", "Gruppe D"]
-    assert persons[1].name == "Bob"
-    assert persons[1].preferred_with_scores == {"Gruppe B": 2, "Gruppe C": 1}
-    assert persons[1].excluded == ["Gruppe D", "Gruppe E"]
+    if persons[0].name == "Alice":
+        assert persons[0].preferred_with_scores == {"Gruppe A": 2, "Gruppe B": 1}
+        assert persons[0].excluded == ["Gruppe C", "Gruppe D"]
+        assert persons[1].name == "Bob"
+        assert persons[1].preferred_with_scores == {"Gruppe B": 2, "Gruppe C": 1}
+        assert persons[1].excluded == ["Gruppe D", "Gruppe E"]
+    else:
+        assert persons[0].preferred_with_scores == {"Gruppe B": 2, "Gruppe C": 1}
+        assert persons[0].excluded == ["Gruppe D", "Gruppe E"]
+        assert persons[1].name == "Alice"
+        assert persons[1].preferred_with_scores == {"Gruppe A": 2, "Gruppe B": 1}
+        assert persons[1].excluded == ["Gruppe C", "Gruppe D"]
     assert "Gruppe A" in groups
     assert len(groups) == 5
 

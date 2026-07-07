@@ -1,9 +1,6 @@
 import streamlit as st
 from pathlib import Path
-from utils.constants import (
-    PREFERRED_KEYWORDS,
-    EXCLUDED_KEYWORDS,
-)
+from streamlit_prototype.app.utils.config import settings
 
 IMAGE_DIR = Path(__file__).resolve().parent.parent / "assets"
 
@@ -51,8 +48,8 @@ st.markdown(
     Die Anwendung erkennt passende CSV-Spalten über Wörter im Fragetitel:
     """
 )
-preferred_str = ", ".join(PREFERRED_KEYWORDS)
-excluded_str = ", ".join(EXCLUDED_KEYWORDS)
+preferred_str = ", ".join(settings.PREFERRED_KEYWORDS)
+excluded_str = ", ".join(settings.EXCLUDED_KEYWORDS)
 st.text(f"Schlüsselwörter für Gruppenwünsche: {preferred_str}")
 st.text(f"Schlüsselwörter für Ausschlüsse: {excluded_str}")
 show_image("poll_example.png", "Beispiel für mehrere Wunsch- und Ausschlussfragen")
