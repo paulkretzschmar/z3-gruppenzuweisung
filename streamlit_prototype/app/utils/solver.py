@@ -1,7 +1,7 @@
 import time
 import logging
 import pandas as pd
-from z3 import Optimize, Bool, If, Sum, Not, sat, unsat
+from z3 import Optimize, Bool, If, Or, Sum, Not, sat, unsat
 from .config import settings
 
 logger = logging.getLogger(__name__)
