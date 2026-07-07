@@ -71,7 +71,7 @@ def solve_assignment(persons, groups, capacity):
     # optimierungen
     solver.minimize(total_zero_scores)
     solver.maximize(total_score)
-    # zeit-tracking für initialisierung und erstellung
+    # zeit-tracking
     logger.info("  Erstellung fertig nach %.3fs", time.perf_counter() - start)
     optimize_start = time.perf_counter()
     # auf lösbarkeit prüfen und optimieren
@@ -82,8 +82,8 @@ def solve_assignment(persons, groups, capacity):
     if result != sat:
         logger.warning("  Optimierung abgebrochen (Timeout)\n")
         return None
+    # zeit-tracking
     logger.info("  Optimierung fertig nach %.3fs", time.perf_counter() - optimize_start)
-    # zeit-tracking gesamt
     logger.info("  Gesamtzeit: %.3fs", time.perf_counter() - start)
     # finale zuweisung extrahieren
     model = solver.model()
