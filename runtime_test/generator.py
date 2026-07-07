@@ -6,7 +6,7 @@ import math
 random.seed(15)
 
 OUTPUT_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(__file__)), "csv-resources", "runtime"
+    os.path.dirname(os.path.dirname(__file__)), "runtime_test", "csv_resources", "runtime"
 )
 
 HEADER = [
