@@ -9,7 +9,13 @@ from streamlit_prototype.app.utils.parser import parse_csv
 from streamlit_prototype.app.utils.solver import solve_assignment
 from streamlit_prototype.app.utils.config import settings
 
-RUNTIME_DIR = Path(__file__).resolve().parent.parent / "runtime_test" / "csv_resources" / "runtime"
+RUNTIME_DIR = (
+    Path(__file__).resolve().parent.parent
+    / "runtime_test"
+    / "csv_resources"
+    / "runtime"
+)
+
 GROUP_CAPACITY = 10
 
 # Configure logging to capture solver output
